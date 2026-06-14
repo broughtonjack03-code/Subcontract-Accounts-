@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#16170F" />
+<title>Subcontractor Account</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#16170F;--paper:#EFEFE9;--surface:#FFFFFF;--hivis:#F5C518;--slate:#6B6E60;--line:#D9D9D0;--green:#2F6B3D;--red:#B23A2E;--amber:#C77A12}
+html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.muted{color:var(--slate)}.small{font-size:12px}.center{text-align:center}
+.topnav{position:sticky;top:0;z-index:30;background:var(--ink);color:var(--paper);border-bottom:3px solid var(--hivis);display:flex;align-items:center;gap:18px;padding:0 22px;height:60px}
+.brand{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:15px;line-height:1.05}
+.brand .sub{display:block;color:var(--hivis);font-size:9px;letter-spacing:.24em;margin-top:2px}
+.nav-links{display:flex;gap:4px;margin-left:14px}
+.nav-link{background:none;border:none;color:#B9BBAC;font:inherit;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:2px;cursor:pointer}
+.nav-link:hover{color:var(--paper)}
+.nav-link.active{color:var(--ink);background:var(--hivis)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.mode{font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 7px;border-radius:2px}
+.mode.synced{background:var(--green);color:#fff}.mode.demo{background:#3A3C30;color:var(--hivis)}
+.user-chip{font-size:12px;color:#C9CBB9;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout{background:none;border:1px solid #3A3C30;color:#C9CBB9;font:inherit;font-size:12px;font-weight:700;padding:6px 10px;border-radius:2px;cursor:pointer}
+.logout:hover{border-color:var(--hivis);color:var(--hivis)}
+.page{max-width:1140px;margin:0 auto;padding:26px 22px 60px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.page-head h1{margin:0;font-size:22px;letter-spacing:.02em}
+.page-head .sub{color:var(--slate);font-size:13px;margin-top:3px}
+.crumbs{font-size:12px;color:var(--slate);margin-bottom:6px}
+.crumbs button{background:none;border:none;color:var(--slate);font:inherit;cursor:pointer;padding:0;text-decoration:underline}
+.crumbs button:hover{color:var(--ink)}
+.btn{border:none;border-radius:2px;font:inherit;font-weight:700;cursor:pointer;padding:10px 16px;font-size:14px}
+.btn.primary{background:var(--hivis);color:var(--ink);font-weight:800;letter-spacing:.03em}
+.btn.dark{background:var(--ink);color:var(--paper);font-weight:800}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn.danger{background:none;color:var(--red);border:1px solid var(--red)}
+.btn.add{background:none;color:var(--ink);border:1px dashed var(--slate);width:100%;margin-top:12px}
+.btn.wide{width:100%}.btn.sm{padding:7px 12px;font-size:13px}
+.btn:hover{filter:brightness(1.05)}.btn.ghost:hover{border-color:var(--ink);background:#F6F6F0}.btn.danger:hover{background:var(--red);color:#fff}
+.overview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.ov{background:var(--ink);color:var(--paper);border-radius:3px;padding:16px 18px;border-bottom:3px solid var(--hivis)}
+.ov .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--hivis)}
+.ov .v{font-size:26px;font-weight:700;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.pcard{text-align:left;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ink);border-radius:4px;padding:18px;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:8px}
+.pcard:hover{border-left-color:var(--hivis);box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.pcard .pname{font-size:17px;font-weight:800;letter-spacing:.01em}
+.pcard .pmeta{font-size:13px;color:var(--slate)}
+.pcard .pfoot{display:flex;align-items:flex-end;justify-content:space-between;margin-top:6px}
+.pcard .ptot{font-size:22px;font-weight:700}
+.pcard .pcount{font-size:12px;color:var(--slate)}
+.subtabs{display:flex;gap:4px;border-bottom:2px solid var(--line);margin:6px 0 20px}
+.subtab{background:none;border:none;border-bottom:3px solid transparent;color:var(--slate);font:inherit;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:10px 14px;cursor:pointer;margin-bottom:-2px}
+.subtab.active{color:var(--ink);border-bottom-color:var(--hivis)}
+.ss-title{margin:8px 0 12px}
+.ss-title h2{margin:0;font-size:15px;letter-spacing:.16em;font-weight:800}
+.ss-title p{margin:2px 0 0;color:var(--slate);font-size:12px}
+.ss-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.ss{border-collapse:collapse;width:100%;min-width:860px;font-size:12px}
+.ss.narrow{min-width:0}
+.ss th,.ss td{border:1px solid #DCDCD3;padding:7px 10px;text-align:left;white-space:nowrap}
+.ss thead th{background:var(--ink);color:var(--paper);font-size:10px;letter-spacing:.05em;text-transform:uppercase;font-weight:700}
+.ss .r{text-align:right;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.ss .b{font-weight:800}
+.ss-desc{white-space:normal;min-width:170px;max-width:280px}
+.ss-click{cursor:pointer}
+.ss-click:hover td{background:#FBF7E6}
+.ss-grand td{background:var(--ink);color:var(--paper);font-weight:800}
+.ss-grand td.r{font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.totals-2{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px}
+.mini{flex:1;min-width:240px}
+.mini-head{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-weight:800;margin-bottom:6px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.pay-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:12px;margin-bottom:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--ink);border-radius:4px;padding:14px 16px}
+.kpi .k{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-weight:800}
+.kpi .v{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:22px;font-weight:700;margin-top:4px;line-height:1.15}
+.kpi .s{font-size:11px;color:var(--slate);margin-top:3px}
+.kpi.good{border-top-color:var(--green)} .kpi.good .v{color:var(--green)}
+.kpi.bad{border-top-color:var(--red)} .kpi.bad .v{color:var(--red)}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.linklike{text-decoration:underline;text-underline-offset:2px}
+.filelink{color:#1f5fa8;text-decoration:underline;font-size:13px;word-break:break-all}
+.filerow{display:flex;gap:12px;align-items:center}
+.search{flex:1;min-width:200px;border:1px solid var(--line);border-radius:2px;padding:9px 12px;font:inherit;font-size:14px;background:var(--surface)}
+.sec-head{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin:22px 0 8px;font-weight:800}
+.tbl{background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow:hidden;max-width:640px}
+.trow{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:14px}
+.trow:last-child{border-bottom:none}
+.trow .num{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:600;white-space:nowrap}
+.empty{text-align:center;padding:48px 16px;background:var(--surface);border:1px dashed var(--line);border-radius:4px}
+.empty p{margin:4px 0}.empty .btn{margin-top:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:18px;max-width:640px}
+.modal-overlay{position:fixed;inset:0;background:rgba(22,23,15,.55);z-index:40;display:flex;align-items:center;justify-content:center;padding:22px}
+.editor{width:100%;max-width:600px;max-height:92vh;background:var(--paper);border-radius:5px;overflow:hidden;display:flex;flex-direction:column}
+.editor.wide{max-width:940px}
+.ed-band{background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:3px solid var(--hivis)}
+.ed-no{font-weight:800;letter-spacing:.1em}
+.link{background:none;border:none;color:var(--paper);font:inherit;font-size:15px;cursor:pointer;padding:4px}
+.link.strong{color:var(--hivis);font-weight:800}
+.ed-scroll{flex:1;overflow-y:auto;padding:16px}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:14px;margin-bottom:14px}
+.sec-bar{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sec-bar h3{margin:0;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+.sub-amt{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;font-size:15px}
+.field{display:block;margin-bottom:10px}
+.flabel{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--slate);margin-bottom:4px;font-weight:700}
+.inp{width:100%;border:1px solid var(--line);border-radius:2px;padding:10px;font:inherit;font-size:15px;background:#FCFCFA;color:var(--ink)}
+.inp:focus{outline:2px solid var(--hivis);outline-offset:-1px;border-color:var(--hivis)}
+textarea.inp{resize:vertical}
+.row2{display:flex;gap:10px}.row2>*{flex:1}
+.row3{display:flex;gap:8px;margin-top:8px}
+.num-in{text-align:right}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--slate) 50%),linear-gradient(135deg,var(--slate) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px}
+.line{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.line:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.line-foot{display:flex;align-items:center;gap:8px;margin-top:8px}
+.ratechip{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12px;color:var(--slate);background:#F0F0EA;padding:4px 8px;border-radius:2px;white-space:nowrap}
+.line-foot .num-in{flex:1;min-width:0}
+.line-amt{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-weight:700;margin-left:auto;white-space:nowrap}
+.del{background:none;border:none;color:var(--red);font-size:20px;line-height:1;cursor:pointer;padding:0 4px}
+.mat-line{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.mat-line:first-of-type{border-top:none;margin-top:0;padding-top:0}
+.grow{width:100%}
+.boq-search{position:relative;margin-bottom:8px}
+.boq-results{border:1px solid var(--line);border-radius:2px;max-height:220px;overflow-y:auto;background:#fff;margin-top:4px}
+.boq-res{padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}
+.boq-res:hover{background:#FBF7E6}
+.boq-res .rref{font-weight:800;font-family:ui-monospace,Menlo,monospace;font-size:12px;margin-right:6px}
+.boq-res .rrate{float:right;font-family:ui-monospace,Menlo,monospace;color:var(--slate)}
+.docket{background:var(--ink);color:var(--paper);padding:12px 16px;border-top:3px solid var(--hivis)}
+.docket-rows{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:13px;color:#C9CBB9}
+.docket-rows .num{font-family:ui-monospace,"SF Mono",Menlo,monospace;text-align:right;color:var(--paper)}
+.docket-total{display:flex;justify-content:space-between;align-items:center;margin:8px 0 10px;padding-top:8px;border-top:1px solid #34362A}
+.docket-total .num.big{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:26px;font-weight:800;color:var(--hivis)}
+.sig{margin:10px 0}
+.sig-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.link-sm{background:none;border:none;color:var(--red);font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.sig-pad{width:100%;height:120px;background:#FCFCFA;border:1px solid var(--line);border-radius:2px;touch-action:none;display:block}
+.preview-grid{overflow:auto;max-height:240px;border:1px solid var(--line);border-radius:2px;margin:8px 0}
+.preview-grid table{border-collapse:collapse;font-size:11px}
+.preview-grid td,.preview-grid th{border:1px solid #e2e2da;padding:4px 7px;white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.preview-grid th{background:#f0f0ea;font-family:ui-monospace,Menlo,monospace;font-weight:800}
+.maprow{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.pill{display:inline-block;background:#F0F0EA;border-radius:2px;padding:3px 8px;font-size:12px;font-weight:700;color:var(--slate)}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;background:radial-gradient(120% 100% at 50% 0%, #26271C 0%, var(--ink) 60%)}
+.login{width:100%;max-width:380px;background:var(--paper);border-radius:6px;overflow:hidden;border-bottom:4px solid var(--hivis)}
+.login-band{background:var(--ink);color:var(--paper);padding:20px 22px}
+.login-band .brand{font-size:17px}
+.login-body{padding:22px}
+.login h2{margin:0 0 4px;font-size:18px}
+.login .muted{margin:0 0 18px;font-size:13px}
+.err{background:#F2D6D2;color:#7a241b;border-radius:2px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+.ok{background:#D6E9D9;color:#1f4d2a;border-radius:2px;padding:8px 10px;font-size:13px;margin-bottom:12px}
+.toggle{margin-top:14px;text-align:center;font-size:13px;color:var(--slate)}
+.toggle button{background:none;border:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.print-host{display:none}
+.p-doc{font-family:ui-sans-serif,system-ui,sans-serif;color:#000}
+.p-band{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #000;padding-bottom:8px;margin-bottom:14px}
+.p-band span{font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.p-no{font-size:20px;font-weight:800;letter-spacing:.08em}
+.p-head{width:100%;border-collapse:collapse;margin-bottom:14px;font-size:12px}
+.p-head td{border:1px solid #999;padding:6px 8px}
+.p-head td:nth-child(odd){background:#f0f0ea;font-weight:700;width:18%;text-transform:uppercase;font-size:10px;letter-spacing:.05em}
+.p-items{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:14px}
+.p-items th{background:#16170F;color:#fff;text-align:left;padding:6px 8px;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.p-items td{border-bottom:1px solid #ddd;padding:5px 8px}
+.p-items .p-sec td{background:#f0f0ea;font-weight:800;text-transform:uppercase;font-size:10px;letter-spacing:.06em}
+.p-r{text-align:right;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+.p-tot{margin-left:auto;border-collapse:collapse;font-size:13px;min-width:240px;margin-bottom:24px}
+.p-tot td{padding:5px 10px;border-bottom:1px solid #ddd}
+.p-tot .p-grand td{background:#16170F;color:#fff;font-weight:800;font-size:15px}
+.p-sign{display:flex;gap:32px;margin-top:20px}.p-sign>div{flex:1}
+.p-sig-label{font-size:10px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;margin-bottom:6px}
+.p-sign img{max-height:70px;max-width:100%;display:block}
+.p-sig-line{height:60px;border-bottom:1px solid #000}
+.p-sig-name{font-size:12px;margin-top:4px;border-top:1px solid #999;padding-top:4px}
+@media (max-width:760px){
+  .topnav{gap:8px;padding:0 12px}.brand .sub{display:none}.nav-links{margin-left:4px}.nav-link{padding:8px 9px;font-size:12px}
+  .user-chip{display:none}.overview{grid-template-columns:1fr}.page{padding:18px 14px 60px}
+  .modal-overlay{padding:0}.editor{max-width:none;max-height:none;height:100vh;border-radius:0}
+}
+@media print{.topnav,.page,.modal-overlay{display:none !important}.print-host{display:block !important}body{background:#fff}@page{size:A4;margin:16mm}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script>if(window.pdfjsLib){window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";}</script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script type="text/babel">
+const { useState, useEffect, useMemo, useRef } = React;
+
+/* ===== CONFIG — paste Supabase URL + anon key for logins & sync ===== */
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const sb = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+const SYNCED = !!sb;
+
+/* ===== Branding (white-label) — set your company name, or leave blank ===== */
+const COMPANY_NAME = "";                 // e.g. "Acme Civils Ltd" — shown on docs and header
+const PRODUCT_NAME = "Subcontractor Account";
+const BRAND = COMPANY_NAME || PRODUCT_NAME;
+const SUB = COMPANY_NAME ? "Subcontractor Account" : "Cost · variations · payments";
+
+/* ===== AI BOQ extraction ===== */
+const AI_MODEL = "claude-sonnet-4-6";    // model used to read BOQs
+const ANTHROPIC_API_KEY = "";            // optional: hardcode a key (NOT recommended for public hosting)
+const getAiKey = () => ANTHROPIC_API_KEY || (typeof localStorage !== "undefined" ? localStorage.getItem("dw_aikey") || "" : "");
+const AI_PROXY_URL = "";                 // RECOMMENDED for production: URL of your serverless proxy (holds the key server-side)
+const aiProxyEnabled = () => !!AI_PROXY_URL;
+
+/* ===== Roles ===== */
+const DEFAULT_ROLE = "commercial";       // role applied to a synced user that has none set yet
+
+/* ===== Rate library ===== */
+const LABOUR = [
+  { item: "Foreman", rate: 500 }, { item: "Groundworker", rate: 300 },
+  { item: "Tradesman (Bricklayer / Carpenter / Steelfixer etc)", rate: 385 }, { item: "Site Engineer", rate: 600 },
+];
+const PLANT = [
+  { item: "0.8 tonne excavator (exc. driver)", rate: 182 },{ item: "1.5 tonne excavator (exc. driver)", rate: 182 },
+  { item: "3 tonne excavator (exc. driver)", rate: 273 },{ item: "5 tonne excavator (exc. driver)", rate: 390 },
+  { item: "8 tonne excavator (exc. driver)", rate: 494 },{ item: "13/14 tonne excavator (exc. driver)", rate: 715 },
+  { item: "15 tonne excavator (exc. driver)", rate: 741 },{ item: "21 tonne excavator (exc. driver)", rate: 845 },
+  { item: "30 tonne excavator (exc. driver)", rate: 1235 },{ item: "8 tonne wheeled excavator (exc. driver)", rate: 760.5 },
+  { item: "10 tonne wheeled excavator (exc. driver)", rate: 780 },{ item: "13/14 tonne wheeled excavator (exc. driver)", rate: 877.5 },
+  { item: "Dozer - Komatsu (exc. driver)", rate: 1235 },{ item: "Dozer - GPS and tracker", rate: 585 },
+  { item: "Telehandler 4m (exc. driver)", rate: 286 },{ item: "Telehandler 6m (exc. driver)", rate: 325 },
+  { item: "Telehandler 9.5m (exc. driver)", rate: 338 },{ item: "Telehandler 12/14m (exc. driver)", rate: 422.5 },
+  { item: "Telehandler 17m (exc. driver)", rate: 513.5 },{ item: "Dumper 1 tonne skip loading", rate: 143 },
+  { item: "Dumper 3 tonne straight", rate: 143 },{ item: "Dumper 3 tonne swivel", rate: 162.5 },
+  { item: "Dumper 6 tonne straight", rate: 182 },{ item: "Dumper 6 tonne swivel", rate: 195 },
+  { item: "Dumper 9 tonne straight", rate: 273 },{ item: "Dumper 9 tonne swivel", rate: 286 },
+  { item: "Dumper 10 tonne straight", rate: 312 },{ item: "Roller - Rammax 650/800 drum", rate: 286 },
+  { item: "Roller - 800mm double drum", rate: 123.5 },{ item: "Roller - 1200mm double drum", rate: 156 },
+  { item: "Roller - 1250mm double drum", rate: 169 },{ item: "Roller - 1350mm double drum", rate: 227.5 },
+  { item: "Roller - 13 tonne (smooth drum)", rate: 682.5 },{ item: "Roller - 13 tonne (pad foot)", rate: 812.5 },
+  { item: "Roller - 16 tonne (smooth drum)", rate: 812.5 },{ item: "Roller - 16 tonne (pad foot)", rate: 942.5 },
+];
+const FUEL = {
+  "0.8 tonne excavator (exc. driver)":16.128,"1.5 tonne excavator (exc. driver)":25.344,"3 tonne excavator (exc. driver)":48.384,
+  "5 tonne excavator (exc. driver)":73.728,"8 tonne excavator (exc. driver)":103.68,"13/14 tonne excavator (exc. driver)":172.8,
+  "15 tonne excavator (exc. driver)":195.84,"21 tonne excavator (exc. driver)":253.44,"30 tonne excavator (exc. driver)":345.6,
+  "8 tonne wheeled excavator (exc. driver)":126.72,"10 tonne wheeled excavator (exc. driver)":172.8,"13/14 tonne wheeled excavator (exc. driver)":207.36,
+  "Dozer - Komatsu (exc. driver)":288,"Dozer - GPS and tracker":0,"Telehandler 4m (exc. driver)":126.72,"Telehandler 6m (exc. driver)":145.152,
+  "Telehandler 9.5m (exc. driver)":172.8,"Telehandler 12/14m (exc. driver)":172.8,"Telehandler 17m (exc. driver)":253.44,
+  "Dumper 1 tonne skip loading":34.56,"Dumper 3 tonne straight":57.6,"Dumper 3 tonne swivel":57.6,"Dumper 6 tonne straight":82.944,
+  "Dumper 6 tonne swivel":82.944,"Dumper 9 tonne straight":126.72,"Dumper 9 tonne swivel":126.72,"Dumper 10 tonne straight":126.72,
+  "Roller - Rammax 650/800 drum":34.56,"Roller - 800mm double drum":32.256,"Roller - 1200mm double drum":46.08,"Roller - 1250mm double drum":55.296,
+  "Roller - 1350mm double drum":64.512,"Roller - 13 tonne (smooth drum)":230.4,"Roller - 13 tonne (pad foot)":230.4,
+  "Roller - 16 tonne (smooth drum)":253.44,"Roller - 16 tonne (pad foot)":253.44,
+};
+const FUEL_KEYS = Object.keys(FUEL);
+const OANDP_RATE = 0.3;
+const STATUSES = ["Draft", "Submitted", "Agreed", "Disputed"];
+
+/* ===== Data layer ===== */
+const TKEY="dw_variations", PKEY="dw_projects", BKEY=(p)=>"dw_boq_"+p;
+const lsGet=(k)=>{try{return JSON.parse(localStorage.getItem(k)||"[]");}catch{return[];}};
+const lsSet=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+async function listProjects(){ if(sb){const{data,error}=await sb.from("projects").select("data").order("updated_at",{ascending:true});if(error){console.error(error);return[];}return(data||[]).map(r=>r.data);} return lsGet(PKEY); }
+async function saveProjectDB(p){ if(sb){const{error}=await sb.from("projects").upsert({id:p.id,data:p,updated_at:new Date().toISOString()});return error||null;} try{const all=lsGet(PKEY);const i=all.findIndex(x=>x.id===p.id);if(i>=0)all[i]=p;else all.push(p);lsSet(PKEY,all);return null;}catch(e){return e;} }
+async function listVariations(){ if(sb){const{data,error}=await sb.from("variations").select("data").order("updated_at",{ascending:true});if(error){console.error(error);return[];}return(data||[]).map(r=>r.data);} return lsGet(TKEY); }
+async function saveVariationDB(t){ if(sb){const{error}=await sb.from("variations").upsert({id:t.id,data:t,updated_at:new Date().toISOString()});if(error)console.error(error);return;} const all=lsGet(TKEY);const i=all.findIndex(x=>x.id===t.id);if(i>=0)all[i]=t;else all.push(t);lsSet(TKEY,all); }
+async function deleteVariationDB(id){ if(sb){await sb.from("variations").delete().eq("id",id);return;} lsSet(TKEY,lsGet(TKEY).filter(x=>x.id!==id)); }
+async function deleteProjectDB(id,variations){ for(const t of variations.filter(t=>t.projectId===id))await deleteVariationDB(t.id); if(sb){ try{const {data}=await sb.storage.from(BUCKET).list(id); if(data&&data.length)await sb.storage.from(BUCKET).remove(data.map(o=>id+"/"+o.name));}catch{} await sb.from("boq").delete().eq("project_id",id);await sb.from("payments").delete().eq("project_id",id);await sb.from("costs").delete().eq("project_id",id);await sb.from("projects").delete().eq("id",id);return;} localStorage.removeItem(BKEY(id)); localStorage.removeItem(PAYKEY(id)); localStorage.removeItem(COSTKEY(id)); lsSet(PKEY,lsGet(PKEY).filter(x=>x.id!==id)); }
+async function listBoq(pid){ if(sb){const{data,error}=await sb.from("boq").select("items").eq("project_id",pid).maybeSingle();if(error){console.error(error);return[];}return data?(data.items||[]):[];} try{return JSON.parse(localStorage.getItem(BKEY(pid))||"[]");}catch{return[];} }
+async function saveBoqDB(pid,items){ if(sb){const{error}=await sb.from("boq").upsert({project_id:pid,items,updated_at:new Date().toISOString()});if(error)console.error(error);return;} localStorage.setItem(BKEY(pid),JSON.stringify(items)); }
+const PAYKEY=(p)=>"dw_pay_"+p;
+async function listPayments(pid){ if(sb){const{data,error}=await sb.from("payments").select("records").eq("project_id",pid).maybeSingle();if(error){console.error(error);return[];}return data?(data.records||[]):[];} try{return JSON.parse(localStorage.getItem(PAYKEY(pid))||"[]");}catch{return[];} }
+async function savePaymentsDB(pid,records){ if(sb){const{error}=await sb.from("payments").upsert({project_id:pid,records,updated_at:new Date().toISOString()});if(error)console.error(error);return;} localStorage.setItem(PAYKEY(pid),JSON.stringify(records)); }
+const COSTKEY=(p)=>"dw_cost_"+p;
+async function listCosts(pid){ if(sb){const{data,error}=await sb.from("costs").select("records").eq("project_id",pid).maybeSingle();if(error){console.error(error);return[];}return data?(data.records||[]):[];} try{return JSON.parse(localStorage.getItem(COSTKEY(pid))||"[]");}catch{return[];} }
+async function saveCostsDB(pid,records){ if(sb){const{error}=await sb.from("costs").upsert({project_id:pid,records,updated_at:new Date().toISOString()});if(error)console.error(error);return;} localStorage.setItem(COSTKEY(pid),JSON.stringify(records)); }
+async function listAllCosts(){ if(sb){ const {data,error}=await sb.from("costs").select("project_id,records"); if(error){console.error(error);return{};} const m={}; (data||[]).forEach(r=>{m[r.project_id]=r.records||[];}); return m; } const m={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.indexOf("dw_cost_")===0){ const pid=k.slice(8); try{m[pid]=JSON.parse(localStorage.getItem(k)||"[]");}catch{} } } return m; }
+
+/* ===== Helpers ===== */
+const gbp=(n)=>"£"+(Number(n)||0).toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const f2=(n)=>(Number(n)||0).toFixed(2);
+const fmtDate=(d)=>{if(!d)return"—";const p=d.split("-");return p.length===3?`${p[2]}/${p[1]}/${p[0]}`:d;};
+const addDays=(iso,days)=>{ if(!iso)return ""; const d=new Date(iso+"T00:00:00"); if(isNaN(d))return ""; d.setDate(d.getDate()+(Number(days)||0)); return d.toISOString().slice(0,10); };
+const addMonths=(iso,m)=>{ if(!iso)return ""; const d=new Date(iso+"T00:00:00"); if(isNaN(d))return ""; d.setMonth(d.getMonth()+(Number(m)||0)); return d.toISOString().slice(0,10); };
+const todayISO=()=> new Date().toISOString().slice(0,10);
+const daysBetween=(a,b)=>{ if(!a||!b)return null; return Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000); };
+const paymentOwed=(p)=>{ const base=(Number(p.certified)||Number(p.applied)||0); return base-(Number(p.paid)||0); };
+const paymentDue=(p)=> p.dueDate || (p.date? addDays(p.date,(p.terms==null||p.terms==="")?30:p.terms):"");
+const paymentOverdue=(p)=>{ const due=paymentDue(p); return paymentOwed(p)>0.01 && !!due && due<todayISO(); };
+const numOf=(v)=>{if(typeof v==="number")return v;const n=parseFloat(String(v==null?"":v).replace(/[£,\s]/g,""));return isFinite(n)?n:NaN;};
+const sumLines=(l)=>(l||[]).reduce((a,x)=>a+(Number(x.rate)||0)*(Number(x.qty)||0),0);
+function totals(t){
+  const measured=sumLines(t.boqLines), labour=sumLines(t.labour), plant=sumLines(t.plant), materials=sumLines(t.materials), fuel=sumLines(t.fuel);
+  const net=labour+plant+materials+fuel, oandp=OANDP_RATE*(materials+fuel);
+  return {measured,labour,plant,materials,fuel,net,oandp,total:measured+net+oandp};
+}
+const uid=()=>String(Date.now())+Math.random().toString(36).slice(2,6);
+const blankProject=(who)=>({id:uid(),name:"",client:"",location:"",ref:"",contract:{sum:"",ref:"",notes:"",spend:""},createdBy:who,createdAt:new Date().toISOString()});
+const blankVariation=(ref,who,projectId)=>({id:uid(),projectId,sheetNo:ref,project:"",date:new Date().toISOString().slice(0,10),client:"",voRef:"",location:"",status:"Draft",description:"",boqLines:[],labour:[],plant:[],materials:[],fuel:[],preparedBy:who||"",agreedBy:"",preparedSig:"",agreedSig:"",createdBy:who||""});
+const fileToDataURL=(file)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res({name:file.name,dataURL:String(r.result),size:file.size});r.onerror=()=>rej(new Error("read failed"));r.readAsDataURL(file);});
+const BUCKET="documents";
+async function uploadDoc(file,pid){ if(sb){ const safe=file.name.replace(/[^\w.\-]+/g,"_"); const path=pid+"/"+Date.now()+"_"+safe; const {error}=await sb.storage.from(BUCKET).upload(path,file,{upsert:false}); if(error)throw new Error(error.message); return {name:file.name,path,size:file.size}; } if(file.size>1500000){ return {name:file.name,size:file.size,demoTooBig:true}; } return await fileToDataURL(file); }
+async function removeDoc(f){ if(sb&&f&&f.path){ try{await sb.storage.from(BUCKET).remove([f.path]);}catch{} } }
+async function docSignedUrl(f){ if(!f)return null; if(f.dataURL)return f.dataURL; if(sb&&f.path){ const {data,error}=await sb.storage.from(BUCKET).createSignedUrl(f.path,3600); if(error)throw new Error(error.message); return data.signedUrl; } return null; }
+async function listAllPayments(){ if(sb){ const {data,error}=await sb.from("payments").select("project_id,records"); if(error){console.error(error);return{};} const m={}; (data||[]).forEach(r=>{m[r.project_id]=r.records||[];}); return m; } const m={}; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.indexOf("dw_pay_")===0){ const pid=k.slice(7); try{m[pid]=JSON.parse(localStorage.getItem(k)||"[]");}catch{} } } return m; }
+const blankPayment=(records,defTerms)=>{let max=0;(records||[]).forEach(p=>{const m=/(\d+)/.exec(p.no||"");if(m)max=Math.max(max,+m[1]);});const terms=(defTerms==null||defTerms===""||isNaN(Number(defTerms)))?30:Number(defTerms);const d=new Date().toISOString().slice(0,10);return {id:uid(),no:"App "+String(max+1).padStart(2,"0"),date:d,invoiceDue:d,terms,dueDate:addDays(d,terms),desc:"",applied:"",certified:"",paid:"",status:"Applied",billFile:null,noticeFile:null};};
+const payTotals=(recs)=>{const t={applied:0,certified:0,paid:0,overdue:0};(recs||[]).forEach(p=>{t.applied+=Number(p.applied)||0;t.certified+=Number(p.certified)||0;t.paid+=Number(p.paid)||0;if(paymentOverdue(p))t.overdue+=Math.max(0,paymentOwed(p));});t.outstanding=t.certified-t.paid;return t;};
+const COST_CATS=["Materials","Labour","Plant","Subcontractor","Other"];
+const blankCost=()=>({id:uid(),date:new Date().toISOString().slice(0,10),category:"Materials",supplier:"",desc:"",amount:"",file:null});
+const costTotals=(recs)=>{const t={total:0,Materials:0,Labour:0,Plant:0,Subcontractor:0,Other:0};(recs||[]).forEach(c=>{const a=Number(c.amount)||0;t.total+=a;if(t[c.category]!=null)t[c.category]+=a;else t.Other+=a;});return t;};
+
+/* ===== AI BOQ extraction (reads a BOQ doc, returns rate items) ===== */
+const EXTRACT_PROMPT = `You are reading a construction Bill of Quantities (BOQ) for a subcontractor.
+Extract every priceable line item and return ONLY a JSON array — no prose, no markdown fences.
+Each element must be: {"ref": string, "desc": string, "unit": string, "qty": number|null, "rate": number}
+Rules:
+- "rate" is the unit rate as a plain number (strip currency symbols and commas).
+- Include only rows that have a genuine unit rate. SKIP section headings, preambles, sub-totals, totals, collection/summary pages, page headers/footers and blank rows.
+- "ref" is the item/reference number if present, else "".
+- "qty" is the billed quantity if present, else null.
+- Keep descriptions concise but faithful (one line).
+Return the JSON array only.`;
+
+function fileToBase64(file){ return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=()=>rej(new Error("read failed"));r.readAsDataURL(file);}); }
+async function aiCall(content,apiKey){
+  const endpoint=AI_PROXY_URL||"https://api.anthropic.com/v1/messages";
+  const headers=AI_PROXY_URL?{"content-type":"application/json"}:{"content-type":"application/json","x-api-key":apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"};
+  const res=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({model:AI_MODEL,max_tokens:8192,messages:[{role:"user",content}]})});
+  if(!res.ok){ let msg=""; try{msg=(await res.json()).error?.message||"";}catch{} throw new Error("API error "+res.status+(msg?": "+msg:"")); }
+  const data=await res.json();
+  return (data.content||[]).filter(b=>b.type==="text").map(b=>b.text).join("\n").trim();
+}
+
+async function aiExtractBoq(file, apiKey){
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  let content;
+  if(ext==="pdf"){
+    const b64=await fileToBase64(file);
+    content=[{type:"document",source:{type:"base64",media_type:"application/pdf",data:b64}},{type:"text",text:EXTRACT_PROMPT}];
+  } else {
+    if(!window.XLSX) throw new Error("Spreadsheet reader not loaded.");
+    const buf=await file.arrayBuffer(); const wb=window.XLSX.read(buf,{type:"array"});
+    let csv=""; wb.SheetNames.forEach(n=>{csv+="# Sheet: "+n+"\n"+window.XLSX.utils.sheet_to_csv(wb.Sheets[n])+"\n\n";});
+    content=EXTRACT_PROMPT+"\n\nBOQ CONTENT (CSV):\n"+csv.slice(0,180000);
+  }
+  let text=await aiCall(content,apiKey);
+  text=text.replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
+  const start=text.indexOf("["), endi=text.lastIndexOf("]");
+  if(start>=0&&endi>=0) text=text.slice(start,endi+1);
+  const arr=JSON.parse(text);
+  return arr.map(it=>({ref:String(it.ref??"").trim(),desc:String(it.desc??"").trim(),unit:String(it.unit??"").trim(),qty:(it.qty==null||it.qty==="")?"":Number(it.qty),rate:Number(it.rate)||0})).filter(it=>it.desc&&isFinite(it.rate));
+}
+
+const CONTRACT_PROMPT=`You are reading a construction subcontract or purchase order. Extract the key payment and retention terms.
+Return ONLY a JSON object (no prose, no markdown fences) with exactly these keys:
+{
+ "paymentTermsDays": number|null,   // number of days from application/invoice to the final date for payment, e.g. 30
+ "dueBasis": string,                // short text of when payment falls due, e.g. "30 days from receipt of application"
+ "retentionPct": number|null,       // retention percentage as a number, e.g. 5
+ "defectsMonths": number|null,      // defects liability / rectification period in months, e.g. 12
+ "summary": string                  // one short sentence summarising the payment & retention terms
+}
+Use null where a value is not stated. Do not guess.`;
+
+async function pdfToText(file){
+  if(!window.pdfjsLib) return "";
+  try{
+    const buf=await file.arrayBuffer();
+    const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+    let text=""; const max=Math.min(pdf.numPages,80);
+    for(let i=1;i<=max;i++){ const page=await pdf.getPage(i); const c=await page.getTextContent(); text+=c.items.map(it=>it.str).join(" ")+"\n"; if(text.length>170000)break; }
+    return text;
+  }catch(e){ return ""; }
+}
+
+async function aiExtractContract(file, apiKey){
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  if(ext!=="pdf") throw new Error("Please upload the contract as a PDF to extract terms.");
+  const text=await pdfToText(file);
+  let content;
+  if(text && text.replace(/\s/g,"").length>200){
+    content=CONTRACT_PROMPT+"\n\nCONTRACT TEXT:\n"+text.slice(0,170000);
+  } else {
+    const b64=await fileToBase64(file);
+    content=[{type:"document",source:{type:"base64",media_type:"application/pdf",data:b64}},{type:"text",text:CONTRACT_PROMPT}];
+  }
+  let out;
+  try{ out=await aiCall(content,apiKey); }
+  catch(e){ if(String(e.message||e).includes("process PDF")) throw new Error("This PDF couldn't be read — it may be scanned or secured. Try a text-based PDF, or enter the terms manually."); throw e; }
+  out=out.replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
+  const s=out.indexOf("{"), e=out.lastIndexOf("}"); if(s>=0&&e>=0)out=out.slice(s,e+1);
+  return JSON.parse(out);
+}
+
+/* ====================================================================== */
+function App(){
+  const [authReady,setAuthReady]=useState(false);
+  const [user,setUser]=useState(null);
+  const [projects,setProjects]=useState([]);
+  const [variations,setVariations]=useState([]);
+  const [boq,setBoq]=useState([]);
+  const [payments,setPayments]=useState([]);
+  const [paymentsByProject,setPaymentsByProject]=useState({});
+  const [costs,setCosts]=useState([]);
+  const [costsByProject,setCostsByProject]=useState({});
+  const [loading,setLoading]=useState(true);
+  const [route,setRoute]=useState({name:"projects"});
+  const [editing,setEditing]=useState(null);
+  const [projModal,setProjModal]=useState(null);
+  const [printT,setPrintT]=useState(null);
+  const [printStmt,setPrintStmt]=useState(null);
+
+  async function resolveUser(u){
+    let role=null;
+    try{ const {data,error}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle(); if(!error&&data&&data.role)role=data.role; }catch(e){}
+    if(!role) role=(u.user_metadata&&u.user_metadata.role)||"foreman";
+    return {id:u.id,name:u.email,role};
+  }
+  useEffect(()=>{
+    if(!sb){setUser(JSON.parse(localStorage.getItem("dw_user")||"null"));setAuthReady(true);return;}
+    sb.auth.getSession().then(async ({data})=>{setUser(data.session?await resolveUser(data.session.user):null);setAuthReady(true);});
+    const {data:sub}=sb.auth.onAuthStateChange(async (_e,s)=>setUser(s?await resolveUser(s.user):null));
+    return ()=>sub.subscription.unsubscribe();
+  },[]);
+
+  async function load(){ setLoading(true); const [ps,ts,pay,cost]=await Promise.all([listProjects(),listVariations(),listAllPayments(),listAllCosts()]); setProjects(ps); setVariations(ts); setPaymentsByProject(pay); setCostsByProject(cost); setLoading(false); }
+  useEffect(()=>{ if(user)load(); },[user]);
+  useEffect(()=>{ if(!SYNCED||!user)return; const id=setInterval(()=>{if(!editing&&!projModal)load();},20000); return ()=>clearInterval(id); },[editing,projModal,user]);
+
+  const activeProject = route.name==="project" ? projects.find(p=>p.id===route.projectId) : null;
+  useEffect(()=>{ let live=true; if(activeProject){ listBoq(activeProject.id).then(b=>{if(live)setBoq(b);}); listPayments(activeProject.id).then(p=>{if(live)setPayments(p);}); listCosts(activeProject.id).then(c=>{if(live)setCosts(c);}); } else {setBoq([]);setPayments([]);setCosts([]);} return ()=>{live=false;}; },[activeProject ? activeProject.id : null]);
+
+  useEffect(()=>{ if(!printT)return; const t=setTimeout(()=>window.print(),200); const after=()=>setPrintT(null); window.addEventListener("afterprint",after); return ()=>{clearTimeout(t);window.removeEventListener("afterprint",after);}; },[printT]);
+  useEffect(()=>{ if(!printStmt)return; const t=setTimeout(()=>window.print(),200); const after=()=>setPrintStmt(null); window.addEventListener("afterprint",after); return ()=>{clearTimeout(t);window.removeEventListener("afterprint",after);}; },[printStmt]);
+
+  function loginDemo(name,role){const u={name,role:role||"commercial"};localStorage.setItem("dw_user",JSON.stringify(u));setUser(u);}
+  async function logout(){ if(sb)await sb.auth.signOut(); else{localStorage.removeItem("dw_user");setUser(null);} setRoute({name:"projects"}); }
+  async function saveProject(p){ const err=await saveProjectDB(p); if(err){alert("Couldn't save site: "+(err.message||err));return err;} await load(); setProjModal(null); return null; }
+  async function removeProject(id){await deleteProjectDB(id,variations);await load();setRoute({name:"projects"});}
+  async function saveVariation(t){await saveVariationDB(t);await load();setEditing(null);}
+  async function removeVariation(id){await deleteVariationDB(id);await load();setEditing(null);}
+  async function saveBoq(pid,items){await saveBoqDB(pid,items);setBoq(items);}
+  async function savePayments(pid,records){await savePaymentsDB(pid,records);setPayments(records);setPaymentsByProject(prev=>({...prev,[pid]:records}));}
+  async function saveCosts(pid,records){await saveCostsDB(pid,records);setCosts(records);setCostsByProject(prev=>({...prev,[pid]:records}));}
+
+  const who=user?user.name:"";
+  const role=user?(user.role||DEFAULT_ROLE):DEFAULT_ROLE;
+  const canManage=role==="commercial";
+  const variationsFor=(pid)=>variations.filter(t=>t.projectId===pid);
+  function nextRef(pid){let max=0;variationsFor(pid).forEach(t=>{const m=/VA-(\d+)/.exec(t.sheetNo||"");if(m)max=Math.max(max,+m[1]);});return "VA-"+String(max+1).padStart(2,"0");}
+  const logVariation=(project)=>setEditing(blankVariation(nextRef(project.id),who,project.id));
+
+  if(!authReady) return <div className="login-wrap"><div className="login"><div className="login-body"><p className="muted">Loading…</p></div></div></div>;
+  if(!user) return <Login onDemo={loginDemo}/>;
+
+  return (
+    <>
+      <nav className="topnav">
+        <div className="brand">{BRAND}<span className="sub">{SUB}</span></div>
+        <div className="nav-links">
+          <button className={"nav-link"+(route.name!=="rates"&&route.name!=="dates"&&route.name!=="team"?" active":"")} onClick={()=>setRoute({name:"projects"})}>Overview</button>
+          {canManage&&<button className={"nav-link"+(route.name==="dates"?" active":"")} onClick={()=>setRoute({name:"dates"})}>Key dates</button>}
+          {canManage&&<button className={"nav-link"+(route.name==="team"?" active":"")} onClick={()=>setRoute({name:"team"})}>Team</button>}
+          <button className={"nav-link"+(route.name==="rates"?" active":"")} onClick={()=>setRoute({name:"rates"})}>Rates</button>
+        </div>
+        <div className="nav-right">
+          <span className={"mode "+(SYNCED?"synced":"demo")}>{SYNCED?"Synced":"Demo"}</span>
+          <span className="mode" style={{background:"#3A3C30",color:"#F5C518"}}>{canManage?"Commercial":"Foreman"}</span>
+          <span className="user-chip">{who}</span>
+          <button className="logout" onClick={logout}>Sign out</button>
+        </div>
+      </nav>
+      <div className="page">
+        {loading ? <p className="muted center">Loading…</p>
+          : route.name==="rates" ? <Rates/>
+          : route.name==="team" && canManage ? <Team/>
+          : route.name==="dates" && canManage ? <KeyDates projects={projects} paymentsByProject={paymentsByProject} onOpen={(p)=>setRoute({name:"project",projectId:p.id})}/>
+          : route.name==="project" && activeProject ?
+            <ProjectView project={activeProject} variations={variationsFor(activeProject.id)} boq={boq} payments={payments} costs={costs} canManage={canManage}
+              onBack={()=>setRoute({name:"projects"})} onLog={()=>logVariation(activeProject)} onOpen={setEditing}
+              onEditProject={()=>setProjModal(activeProject)} onSaveProject={saveProject} onSaveBoq={saveBoq} onSavePayments={savePayments} onSaveCosts={saveCosts}
+              onStatement={(p)=>setPrintStmt({project:p,variations:variationsFor(p.id),payments})}
+              onDeleteProject={()=>{if(confirm("Delete this site, its variations and its BOQ?"))removeProject(activeProject.id);}}/>
+          : <ProjectsHome projects={projects} variations={variations} paymentsByProject={paymentsByProject} costsByProject={costsByProject} canManage={canManage} onOpen={(p)=>setRoute({name:"project",projectId:p.id})} onNew={()=>setProjModal(blankProject(who))}/>}
+      </div>
+      {editing && <Editor ticket={editing} boq={boq} projectName={(projects.find(p=>p.id===editing.projectId)||{}).name} onClose={()=>setEditing(null)} onSave={saveVariation} onDelete={removeVariation} onPrint={setPrintT}/>}
+      {projModal && <ProjectModal project={projModal} onClose={()=>setProjModal(null)} onSave={saveProject}/>}
+      <div className="print-host">{printT && <PrintTicket t={printT}/>}{printStmt && <StatementDoc {...printStmt}/>}</div>
+    </>
+  );
+}
+
+function Login({onDemo}){
+  const [email,setEmail]=useState(""),[pw,setPw]=useState(""),[name,setName]=useState(""),[signup,setSignup]=useState(false),[err,setErr]=useState(""),[ok,setOk]=useState(""),[busy,setBusy]=useState(false),[role,setRole]=useState("commercial");
+  async function go(){
+    setErr("");setOk("");
+    if(!sb){if(!name.trim()){setErr("Enter your name.");return;}onDemo(name.trim(),role);return;}
+    setBusy(true);
+    try{ const {error}=await (signup?sb.auth.signUp({email,password:pw}):sb.auth.signInWithPassword({email,password:pw})); if(error)setErr(error.message); else if(signup)setOk("Account created. New accounts start as Foreman — an admin can promote you from the Team screen. If email confirmation is on, check your inbox, then sign in."); }
+    catch(e){setErr(String(e));}
+    setBusy(false);
+  }
+  const showRole = !sb;
+  return (
+    <div className="login-wrap"><div className="login">
+      <div className="login-band"><div className="brand">{BRAND}<span className="sub">{SUB}</span></div></div>
+      <div className="login-body">
+        <h2>{sb?(signup?"Create account":"Sign in"):"Sign in"}</h2>
+        <p className="muted">{sb?"Use your work email.":"Demo mode — enter your name to continue (no password)."}</p>
+        {err&&<div className="err">{err}</div>}{ok&&<div className="ok">{ok}</div>}
+        {sb?(<>
+          <label className="field"><span className="flabel">Email</span><input className="inp" type="email" value={email} onChange={e=>setEmail(e.target.value)}/></label>
+          <label className="field"><span className="flabel">Password</span><input className="inp" type="password" value={pw} onChange={e=>setPw(e.target.value)} onKeyDown={e=>e.key==="Enter"&&go()}/></label>
+        </>):(
+          <label className="field"><span className="flabel">Your name</span><input className="inp" value={name} onChange={e=>setName(e.target.value)} onKeyDown={e=>e.key==="Enter"&&go()}/></label>
+        )}
+        {showRole && (
+          <div className="field"><span className="flabel">Role</span>
+            <div style={{display:"flex",gap:8}}>
+              <button type="button" className={"btn sm "+(role==="commercial"?"primary":"ghost")} style={{flex:1}} onClick={()=>setRole("commercial")}>Commercial / QS</button>
+              <button type="button" className={"btn sm "+(role==="foreman"?"primary":"ghost")} style={{flex:1}} onClick={()=>setRole("foreman")}>Foreman</button>
+            </div>
+          </div>
+        )}
+        <button className="btn primary wide" onClick={go} disabled={busy}>{busy?"Please wait…":(sb?(signup?"Create account":"Sign in"):"Continue")}</button>
+        {sb&&<div className="toggle">{signup?"Already have an account?":"Need an account?"} <button onClick={()=>{setSignup(!signup);setErr("");setOk("");}}>{signup?"Sign in":"Create one"}</button></div>}
+      </div>
+    </div></div>
+  );
+}
+
+function ProjectsHome({projects,variations,paymentsByProject,costsByProject,canManage,onOpen,onNew}){
+  const perSite=useMemo(()=>projects.map(p=>{
+    const awarded=Number(p.contract&&p.contract.sum)||0;
+    const spend=costTotals(costsByProject[p.id]||[]).total;
+    const varT=variations.filter(v=>v.projectId===p.id).reduce((a,t)=>a+totals(t).total,0);
+    const pt=payTotals(paymentsByProject[p.id]||[]);
+    const profit=pt.applied-spend;
+    const margin=pt.applied>0?(profit/pt.applied)*100:null;
+    const count=variations.filter(v=>v.projectId===p.id).length;
+    const retPct=Number(p.contract&&p.contract.retentionPct)||0;
+    const retHeld=retPct>0?pt.certified*(retPct/100):0;
+    let retDue=0; if(retPct>0){const half=retHeld/2; const today=todayISO(); const pc=p.contract&&p.contract.pcDate, dlp=p.contract&&p.contract.dlpDate; if(pc&&pc<=today)retDue+=half; if(dlp&&dlp<=today)retDue+=half;}
+    return {p,awarded,spend,varT,invoiced:pt.applied,paid:pt.paid,profit,margin,count,overdue:pt.overdue,retHeld,retDue};
+  }),[projects,variations,paymentsByProject,costsByProject]);
+
+  const tot=useMemo(()=>{
+    const t={awarded:0,spend:0,varT:0,invoiced:0,paid:0,overdue:0,retHeld:0,retDue:0};
+    perSite.forEach(r=>{t.awarded+=r.awarded;t.spend+=r.spend;t.varT+=r.varT;t.invoiced+=r.invoiced;t.paid+=r.paid;t.overdue+=r.overdue;t.retHeld+=r.retHeld;t.retDue+=r.retDue;});
+    t.outstanding=t.invoiced-t.paid; t.profit=t.invoiced-t.spend; t.margin=t.invoiced>0?(t.profit/t.invoiced)*100:null;
+    return t;
+  },[perSite]);
+
+  // Foreman: simple site picker, no financials
+  if(!canManage){
+    return (<>
+      <div className="page-head"><div><h1>Sites</h1><div className="sub">Pick a site to log a variation</div></div></div>
+      {projects.length===0 ? <div className="empty"><p>No sites yet.</p><p className="muted">No sites have been set up — ask your commercial team.</p></div> : (
+        <div className="grid">{projects.map(p=>{const c=variations.filter(v=>v.projectId===p.id).length;return (
+          <button key={p.id} className="pcard" onClick={()=>onOpen(p)}>
+            <div className="pname">{p.name||"Untitled site"}</div>
+            <div className="pmeta">{[p.client,p.location].filter(Boolean).join(" · ")||"—"}</div>
+            <div className="pfoot"><span className="pcount">Open to log →</span><span className="pcount">{c} variation{c===1?"":"s"}</span></div>
+          </button>);})}</div>
+      )}
+    </>);
+  }
+
+  const pct=(n)=>n==null?"—":n.toFixed(1)+"%";
+  return (<>
+    <div className="page-head"><div><h1>Business overview</h1><div className="sub">How the business is performing across every live site</div></div><div style={{display:"flex",gap:8,flexWrap:"wrap"}}><button className="btn ghost sm" onClick={()=>exportOverviewExcel(perSite,tot)}>Export Excel</button><button className="btn primary" onClick={onNew}>+ New site</button></div></div>
+
+    <div className="kpis">
+      <div className="kpi"><div className="k">Awarded value</div><div className="v">{gbp(tot.awarded)}</div></div>
+      <div className="kpi"><div className="k">Variations to date</div><div className="v">{gbp(tot.varT)}</div><div className="s">{variations.length} logged</div></div>
+      <div className="kpi"><div className="k">Invoiced to date</div><div className="v">{gbp(tot.invoiced)}</div></div>
+      <div className="kpi"><div className="k">Paid to date</div><div className="v">{gbp(tot.paid)}</div></div>
+      <div className="kpi"><div className="k">Outstanding</div><div className="v">{gbp(tot.outstanding)}</div></div>
+      <div className="kpi"><div className="k">Retention held</div><div className="v">{gbp(tot.retHeld)}</div></div>
+      <div className={"kpi "+(tot.retDue>0?"good":"")}><div className="k">Retention due</div><div className="v">{gbp(tot.retDue)}</div></div>
+      <div className="kpi"><div className="k">Spend to date</div><div className="v">{gbp(tot.spend)}</div></div>
+      <div className={"kpi "+(tot.profit>=0?"good":"bad")}><div className="k">Profit to date</div><div className="v">{gbp(tot.profit)}</div></div>
+      <div className={"kpi "+(tot.margin==null?"":(tot.margin>=0?"good":"bad"))}><div className="k">Profit margin</div><div className="v">{pct(tot.margin)}</div></div>
+      <div className="kpi"><div className="k">Sites</div><div className="v">{projects.length}</div></div>
+    </div>
+    <p className="muted small" style={{margin:"-2px 0 22px"}}>Profit = invoiced − spend; margin = profit ÷ invoiced. Log each site's costs on its Spend tab. Click any site to drill in.</p>
+
+    {projects.length===0?(
+      <div className="empty"><p>No sites yet.</p><p className="muted">Add a site, set its contract value, then track variations and payments against it.</p><button className="btn primary" onClick={onNew}>+ New site</button></div>
+    ):(<>
+      <h3 className="sec-head">By site — where you're winning &amp; losing</h3>
+      <div className="ss-wrap"><table className="ss">
+        <thead><tr><th>Site</th><th>Client</th><th className="r">Awarded £</th><th className="r">Variations £</th><th className="r">Invoiced £</th><th className="r">Paid £</th><th className="r">Spend £</th><th className="r">Profit £</th><th className="r">Margin</th></tr></thead>
+        <tbody>
+          {perSite.map(r=>(<tr key={r.p.id} className="ss-click" onClick={()=>onOpen(r.p)}>
+            <td className="b linklike">{r.p.name||"Untitled"}</td><td>{r.p.client||"—"}</td>
+            <td className="r">{f2(r.awarded)}</td><td className="r">{f2(r.varT)}</td><td className="r">{f2(r.invoiced)}</td><td className="r">{f2(r.paid)}</td><td className="r">{f2(r.spend)}</td>
+            <td className={"r b "+(r.profit>=0?"pos":"neg")}>{f2(r.profit)}</td>
+            <td className={"r b "+(r.margin==null?"":(r.margin>=0?"pos":"neg"))}>{r.margin==null?"—":r.margin.toFixed(1)+"%"}</td>
+          </tr>))}
+          <tr className="ss-grand"><td colSpan={2}>ALL SITES</td><td className="r">{f2(tot.awarded)}</td><td className="r">{f2(tot.varT)}</td><td className="r">{f2(tot.invoiced)}</td><td className="r">{f2(tot.paid)}</td><td className="r">{f2(tot.spend)}</td><td className="r">{f2(tot.profit)}</td><td className="r">{tot.margin==null?"—":tot.margin.toFixed(1)+"%"}</td></tr>
+        </tbody>
+      </table></div>
+    </>)}
+  </>);
+}
+
+const numOfRef=(s)=>{const m=/(\d+)/.exec(String(s||""));return m?parseInt(m[1],10):null;};
+const CERT_PROMPT=`You are reading a client's payment certificate, valuation or certified payment schedule issued to a construction subcontractor.
+Extract each certified application/valuation line. Return ONLY a JSON array (no prose, no markdown fences):
+[{"ref":"the application number or reference exactly as written, e.g. 1, App 1, AFP 03, Val 2","certified":number,"paid":number|null,"date":"YYYY-MM-DD"|null}]
+"certified" = the net amount the client has certified/approved for payment (before VAT if both are shown). If the document gives a single certified total, return one row. Use null where a value isn't stated.`;
+async function aiExtractCerts(file, apiKey){
+  const ext=(file.name.split(".").pop()||"").toLowerCase();
+  let content;
+  if(ext==="pdf"){
+    const text=await pdfToText(file);
+    if(text&&text.replace(/\s/g,"").length>200) content=CERT_PROMPT+"\n\nDOCUMENT TEXT:\n"+text.slice(0,160000);
+    else { const b64=await fileToBase64(file); content=[{type:"document",source:{type:"base64",media_type:"application/pdf",data:b64}},{type:"text",text:CERT_PROMPT}]; }
+  } else {
+    if(!window.XLSX) throw new Error("Spreadsheet reader not loaded.");
+    const buf=await file.arrayBuffer(); const wb=window.XLSX.read(buf,{type:"array"});
+    let csv=""; wb.SheetNames.forEach(n=>{csv+="# Sheet: "+n+"\n"+window.XLSX.utils.sheet_to_csv(wb.Sheets[n])+"\n\n";});
+    content=CERT_PROMPT+"\n\nCERTIFICATE CONTENT (CSV):\n"+csv.slice(0,160000);
+  }
+  let out=await aiCall(content,apiKey);
+  out=out.replace(/^```(?:json)?/i,"").replace(/```$/,"").trim();
+  const s=out.indexOf("["), e=out.lastIndexOf("]"); if(s>=0&&e>=0)out=out.slice(s,e+1);
+  const arr=JSON.parse(out);
+  return arr.map(it=>({ref:String(it.ref??"").trim(),certified:Number(it.certified)||0,paid:(it.paid==null||it.paid==="")?null:Number(it.paid),date:it.date||null})).filter(it=>it.certified||it.ref);
+}
+
+function CertImport({payments,onClose,onApply}){
+  const [rawFile,setRawFile]=useState(null);
+  const [busy,setBusy]=useState(false); const [err,setErr]=useState("");
+  const [rows,setRows]=useState(null); const [aiKey,setAiKey]=useState("");
+  const proxy=aiProxyEnabled(); const needKey=!proxy&&!getAiKey();
+  async function run(){
+    setErr("");
+    if(!rawFile){setErr("Choose the client's certificate / valuation file first.");return;}
+    const key=proxy?"":(getAiKey()||aiKey.trim());
+    if(!proxy&&!key){setErr("Enter your Anthropic API key.");return;}
+    if(!proxy&&aiKey.trim())localStorage.setItem("dw_aikey",aiKey.trim());
+    setBusy(true);
+    try{
+      const arr=await aiExtractCerts(rawFile,key);
+      const matched=arr.map(it=>{ const n=numOfRef(it.ref); let pay=null; if(n!=null)pay=payments.find(p=>numOfRef(p.no)===n); if(!pay&&payments.length===1&&arr.length===1)pay=payments[0]; return {...it,match:pay}; });
+      setRows(matched);
+      if(matched.length===0)setErr("No certified lines were found in that file.");
+    }catch(e){ setErr(String(e.message||e)); }
+    setBusy(false);
+  }
+  function apply(){
+    const byId={}; (rows||[]).forEach(r=>{ if(r.match)byId[r.match.id]=r; });
+    const next=payments.map(p=>{ const r=byId[p.id]; if(!r)return p; const np={...p,certified:r.certified}; if(r.paid!=null)np.paid=r.paid; if(p.status==="Applied"||p.status==="Draft")np.status="Certified"; return np; });
+    onApply(next); onClose();
+  }
+  const nMatched=rows?rows.filter(r=>r.match).length:0;
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="editor" onClick={e=>e.stopPropagation()}>
+        <div className="ed-band"><button className="link" onClick={onClose}>‹ Back</button><span className="ed-no">Import certified amounts</span><span/></div>
+        <div className="ed-scroll">
+          {err&&<div className="err">{err}</div>}
+          <p className="muted small">Upload the client's payment certificate / valuation (Excel, CSV or PDF). The certified figures are read automatically and matched to your applications by number — you keep logging what you apply for.</p>
+          <div className="field"><span className="flabel">Certificate file</span><input type="file" accept=".xlsx,.xls,.csv,.pdf" onChange={e=>{setRawFile(e.target.files[0]);setRows(null);setErr("");}}/></div>
+          {needKey && <label className="field"><span className="flabel">Anthropic API key</span><input className="inp" type="password" placeholder="sk-ant-…" value={aiKey} onChange={e=>setAiKey(e.target.value)}/></label>}
+          <button className="btn dark sm" disabled={busy||!rawFile} onClick={run}>{busy?"Reading…":"Read certificate"}</button>
+          {rows&&rows.length>0&&(
+            <div className="ss-wrap" style={{marginTop:14}}><table className="ss"><thead><tr><th>File ref</th><th>Matched application</th><th className="r">Certified £</th><th className="r">Paid £</th></tr></thead>
+              <tbody>{rows.map((r,i)=>(<tr key={i}><td>{r.ref||"—"}</td><td className={r.match?"b":"neg"}>{r.match?r.match.no:"no match"}</td><td className="r b">{f2(r.certified)}</td><td className="r">{r.paid==null?"—":f2(r.paid)}</td></tr>))}</tbody>
+            </table></div>
+          )}
+          {rows&&<p className="muted small" style={{marginTop:10}}>Unmatched rows are skipped. Check the figures before applying — they overwrite the certified (and paid, if read) amounts on the matched applications.</p>}
+        </div>
+        <div className="docket">
+          <div className="docket-total"><span>{nMatched} application{nMatched===1?"":"s"} to update</span></div>
+          <button className="btn primary wide" disabled={!nMatched} onClick={apply}>Apply certified to {nMatched} application{nMatched===1?"":"s"}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function exportSiteExcel(project,variations,payments,costs){
+  const X=window.XLSX; if(!X){alert("Spreadsheet export library not loaded.");return;}
+  const pt=payTotals(payments); const ct=costTotals(costs); const varT=variations.reduce((a,t)=>a+totals(t).total,0);
+  const awarded=Number(project.contract&&project.contract.sum)||0;
+  const pct=Number(project.contract&&project.contract.retentionPct)||0; const retHeld=pct>0?pt.certified*(pct/100):0;
+  const wb=X.utils.book_new();
+  const sum=[["Account — "+(project.name||"")],["Client",project.client||""],["Ref",(project.contract&&project.contract.ref)||""],[],
+    ["Contract / awarded sum",awarded],["Variations to date",varT],["Adjusted account value",awarded+varT],[],
+    ["Invoiced / applied",pt.applied],["Certified",pt.certified],["Paid to date",pt.paid],["Outstanding (certified − paid)",pt.outstanding],["Overdue",pt.overdue],["Retention held",retHeld],[],
+    ["Spend to date",ct.total],["Profit (invoiced − spend)",pt.applied-ct.total],["Margin %",pt.applied>0?+(((pt.applied-ct.total)/pt.applied)*100).toFixed(1):""]];
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(sum),"Summary");
+  const v=[["Ref","Date","Client","VO/Ref","Status","Description","Measured","Labour","Plant","Materials","Fuel","O&P","Total"]];
+  variations.forEach(t=>{const x=totals(t);v.push([t.sheetNo,t.date,t.client,t.voRef,t.status,t.description,x.measured,x.labour,x.plant,x.materials,x.fuel,x.oandp,x.total]);});
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(v),"Variations");
+  const pay=[["No","Application date","Invoice due","Payment due","Description","Applied","Certified","Paid","Outstanding","Status"]];
+  payments.forEach(p=>{pay.push([p.no,p.date,p.invoiceDue||p.date,paymentDue(p),p.desc,Number(p.applied)||0,Number(p.certified)||0,Number(p.paid)||0,(Number(p.certified)||0)-(Number(p.paid)||0),p.status]);});
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(pay),"Payments");
+  const co=[["Date","Category","Supplier","Description","Amount"]];
+  costs.forEach(c=>{co.push([c.date,c.category,c.supplier,c.desc,Number(c.amount)||0]);});
+  X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(co),"Costs");
+  X.writeFile(wb,((project.name||"site").replace(/[^\w]+/g,"_"))+"_account.xlsx");
+}
+function exportOverviewExcel(perSite,tot){
+  const X=window.XLSX; if(!X){alert("Spreadsheet export library not loaded.");return;}
+  const rows=[["Site","Client","Awarded","Variations","Invoiced","Paid","Spend","Profit","Margin %","Overdue","Retention held"]];
+  perSite.forEach(r=>rows.push([r.p.name||"Untitled",r.p.client||"",r.awarded,r.varT,r.invoiced,r.paid,r.spend,r.profit,r.margin==null?"":+r.margin.toFixed(1),r.overdue,r.retHeld]));
+  rows.push(["ALL SITES","",tot.awarded,tot.varT,tot.invoiced,tot.paid,tot.spend,tot.profit,tot.margin==null?"":+tot.margin.toFixed(1),tot.overdue,tot.retHeld]);
+  const wb=X.utils.book_new(); X.utils.book_append_sheet(wb,X.utils.aoa_to_sheet(rows),"Overview");
+  X.writeFile(wb,"business_overview.xlsx");
+}
+
+function StatementDoc({project,variations,payments}){
+  const awarded=Number(project.contract&&project.contract.sum)||0;
+  const varT=variations.reduce((a,t)=>a+totals(t).total,0);
+  const pt=payTotals(payments);
+  const pct=Number(project.contract&&project.contract.retentionPct)||0;
+  const retHeld=pct>0?pt.certified*(pct/100):0;
+  const adjusted=awarded+varT; const balance=pt.certified-pt.paid;
+  return (
+    <div className="p-doc">
+      <div className="p-band"><div><strong>{(COMPANY_NAME||PRODUCT_NAME).toUpperCase()}</strong><br/><span>Account Statement</span></div><div className="p-no">{project.name||""}</div></div>
+      <table className="p-head"><tbody>
+        <tr><td>Site</td><td>{project.name||"—"}</td><td>Client</td><td>{project.client||"—"}</td></tr>
+        <tr><td>Ref</td><td>{(project.contract&&project.contract.ref)||"—"}</td><td>Date</td><td>{fmtDate(todayISO())}</td></tr>
+      </tbody></table>
+      <table className="p-tot" style={{marginLeft:0,minWidth:380}}><tbody>
+        <tr><td>Contract / awarded sum</td><td className="p-r">{gbp(awarded)}</td></tr>
+        <tr><td>Variations to date</td><td className="p-r">{gbp(varT)}</td></tr>
+        <tr className="p-grand"><td>Adjusted account value</td><td className="p-r">{gbp(adjusted)}</td></tr>
+        <tr><td>Certified to date</td><td className="p-r">{gbp(pt.certified)}</td></tr>
+        <tr><td>Paid to date</td><td className="p-r">{gbp(pt.paid)}</td></tr>
+        <tr><td>Retention held ({pct||0}%)</td><td className="p-r">{gbp(retHeld)}</td></tr>
+        <tr className="p-grand"><td>Balance outstanding (certified − paid)</td><td className="p-r">{gbp(balance)}</td></tr>
+      </tbody></table>
+      <p className="muted small" style={{marginTop:18}}>This statement reflects the account position to date and is issued for record/agreement. E&amp;OE.</p>
+    </div>
+  );
+}
+
+function Team(){
+  const [rows,setRows]=useState(null); const [err,setErr]=useState("");
+  async function load(){ if(!sb){setRows([]);return;} const {data,error}=await sb.from("profiles").select("id,email,role").order("email"); if(error){setErr(error.message);setRows([]);return;} setRows(data||[]); }
+  useEffect(()=>{load();},[]);
+  async function setRole(id,role){ const {error}=await sb.from("profiles").update({role}).eq("id",id); if(error){alert(error.message);return;} load(); }
+  return (<>
+    <div className="page-head"><div><h1>Team</h1><div className="sub">Who can manage commercials vs who only logs variations</div></div></div>
+    {!sb ? <div className="empty"><p>Available in synced mode.</p><p className="muted">Team &amp; role management needs Supabase. In Demo mode the role is chosen at sign-in.</p></div>
+     : err ? <div className="err">{err} — make sure you've run supabase-security.sql.</div>
+     : !rows ? <p className="muted">Loading…</p>
+     : rows.length===0 ? <div className="empty"><p className="muted">No users found.</p></div>
+     : (<>
+        <div className="ss-wrap"><table className="ss"><thead><tr><th>User</th><th>Role</th></tr></thead>
+          <tbody>{rows.map(r=>(<tr key={r.id}><td className="b">{r.email||r.id}</td><td>
+            <select className="inp" style={{maxWidth:220}} value={r.role} onChange={e=>setRole(r.id,e.target.value)}>
+              <option value="foreman">Foreman — logs variations only</option>
+              <option value="commercial">Commercial / QS — full access</option>
+            </select></td></tr>))}</tbody>
+        </table></div>
+        <p className="muted small" style={{marginTop:12}}>Foremen can read the BOQ and log variations. Payments, spend, contract terms, the overview totals and these settings are commercial-only — enforced in the database, not just hidden.</p>
+      </>)}
+  </>);
+}
+
+function KeyDates({projects,paymentsByProject,onOpen}){
+  const items=useMemo(()=>{
+    const out=[];
+    projects.forEach(p=>{
+      const recs=paymentsByProject[p.id]||[];
+      recs.forEach(r=>{ const owed=paymentOwed(r); const due=paymentDue(r); if(owed>0.01&&due) out.push({date:due,project:p,ref:"Payment "+r.no,label:"Payment due",amount:owed});
+        const pend=!["Certified","Part-paid","Paid"].includes(r.status); const idue=r.invoiceDue||r.date;
+        if(pend&&idue) out.push({date:idue,project:p,ref:"Invoice "+r.no,label:"Send invoice",amount:Number(r.applied)||0}); });
+      const pct=Number(p.contract&&p.contract.retentionPct)||0;
+      if(pct>0){ const cert=payTotals(recs).certified; const half=cert*(pct/100)/2;
+        const pc=p.contract&&p.contract.pcDate, dlp=p.contract&&p.contract.dlpDate;
+        if(pc&&half>0) out.push({date:pc,project:p,ref:"Retention · practical completion",label:"Retention release",amount:half});
+        if(dlp&&half>0) out.push({date:dlp,project:p,ref:"Retention · end of defects",label:"Retention release",amount:half});
+      }
+    });
+    out.sort((a,b)=>a.date.localeCompare(b.date));
+    return out;
+  },[projects,paymentsByProject]);
+  const today=todayISO();
+  const overdueTotal=items.filter(i=>i.date<today).reduce((a,i)=>a+i.amount,0);
+  const next30=items.filter(i=>{const d=daysBetween(today,i.date);return d>=0&&d<=30;}).reduce((a,i)=>a+i.amount,0);
+  return (<>
+    <div className="page-head"><div><h1>Key dates</h1><div className="sub">Payments due &amp; retention releases across all sites</div></div></div>
+    {items.length===0 ? (
+      <div className="empty"><p>No upcoming dates yet.</p><p className="muted">Set payment due dates and retention dates on each site and they'll appear here.</p></div>
+    ):(<>
+      <div className="kpis" style={{marginBottom:18}}>
+        <div className="kpi"><div className="k">Tracked items</div><div className="v">{items.length}</div></div>
+        <div className={"kpi "+(overdueTotal>0?"bad":"")}><div className="k">Overdue value</div><div className="v">{gbp(overdueTotal)}</div></div>
+        <div className="kpi"><div className="k">Due next 30 days</div><div className="v">{gbp(next30)}</div></div>
+      </div>
+      <div className="ss-wrap"><table className="ss">
+        <thead><tr><th>Date</th><th>When</th><th>Site</th><th>Item</th><th className="ss-desc">Detail</th><th className="r">Amount £</th></tr></thead>
+        <tbody>{items.map((i,ix)=>{const d=daysBetween(today,i.date);let chip;if(d<0)chip=<span className="chip chip-dispute">{Math.abs(d)}d overdue</span>;else if(d<=7)chip=<span className="chip chip-sub">in {d}d</span>;else chip=<span className="muted small">in {d}d</span>;return (
+          <tr key={ix} className="ss-click" onClick={()=>onOpen(i.project)}>
+            <td className="b">{fmtDate(i.date)}</td><td>{chip}</td><td className="linklike">{i.project.name||"Untitled"}</td><td>{i.label}</td><td className="ss-desc">{i.ref}</td><td className="r b">{f2(i.amount)}</td>
+          </tr>);})}</tbody>
+      </table></div>
+    </>)}
+  </>);
+}
+
+function ProjectView({project,variations,boq,payments,costs,canManage,onBack,onLog,onOpen,onEditProject,onSaveProject,onSaveBoq,onSavePayments,onSaveCosts,onStatement,onDeleteProject}){
+  const [tab,setTab]=useState("variations");
+  const fin = canManage ? (()=>{
+    const awarded=Number(project.contract&&project.contract.sum)||0;
+    const varT=variations.reduce((a,t)=>a+totals(t).total,0);
+    const pt=payTotals(payments); const spend=costTotals(costs).total;
+    const profit=pt.applied-spend; const margin=pt.applied>0?(profit/pt.applied)*100:null;
+    return {awarded,varT,invoiced:pt.applied,paid:pt.paid,spend,profit,margin,overdue:pt.overdue};
+  })() : null;
+  return (<>
+    <div className="crumbs"><button onClick={onBack}>Overview</button> / {project.name||"Untitled site"}</div>
+    <div className="page-head">
+      <div><h1>{project.name||"Untitled site"}</h1><div className="sub">{[project.client,project.location,project.ref].filter(Boolean).join(" · ")||"—"}</div></div>
+      <div style={{display:"flex",gap:8,flexWrap:"wrap"}}>
+        {canManage&&<button className="btn ghost sm" onClick={()=>exportSiteExcel(project,variations,payments,costs)}>Export Excel</button>}
+        {canManage&&<button className="btn ghost sm" onClick={()=>onStatement(project)}>Statement PDF</button>}
+        {canManage&&<button className="btn ghost sm" onClick={onEditProject}>Edit site</button>}
+        {tab==="variations" && <button className="btn primary" onClick={onLog}>+ Log variation</button>}
+      </div>
+    </div>
+    {fin && (
+      <div className="kpis" style={{marginBottom:18}}>
+        <div className="kpi"><div className="k">Awarded</div><div className="v">{gbp(fin.awarded)}</div></div>
+        <div className="kpi"><div className="k">Variations</div><div className="v">{gbp(fin.varT)}</div></div>
+        <div className="kpi"><div className="k">Invoiced</div><div className="v">{gbp(fin.invoiced)}</div></div>
+        <div className="kpi"><div className="k">Paid</div><div className="v">{gbp(fin.paid)}</div></div>
+        <div className="kpi"><div className="k">Spend</div><div className="v">{gbp(fin.spend)}</div></div>
+        <div className={"kpi "+(fin.profit>=0?"good":"bad")}><div className="k">Profit</div><div className="v">{gbp(fin.profit)}</div></div>
+        <div className={"kpi "+(fin.margin==null?"":(fin.margin>=0?"good":"bad"))}><div className="k">Margin</div><div className="v">{fin.margin==null?"—":fin.margin.toFixed(1)+"%"}</div></div>
+        <div className={"kpi "+(fin.overdue>0?"bad":"")}><div className="k">Overdue</div><div className="v">{gbp(fin.overdue)}</div></div>
+      </div>
+    )}
+    <div className="subtabs">
+      <button className={"subtab"+(tab==="variations"?" active":"")} onClick={()=>setTab("variations")}>Variation Accounts</button>
+      <button className={"subtab"+(tab==="boq"?" active":"")} onClick={()=>setTab("boq")}>BOQ {boq.length?`(${boq.length})`:""}</button>
+      {canManage&&<button className={"subtab"+(tab==="payments"?" active":"")} onClick={()=>setTab("payments")}>Payments</button>}
+      {canManage&&<button className={"subtab"+(tab==="spend"?" active":"")} onClick={()=>setTab("spend")}>Spend</button>}
+      {canManage&&<button className={"subtab"+(tab==="contract"?" active":"")} onClick={()=>setTab("contract")}>Contract</button>}
+    </div>
+    {tab==="variations" ? (
+      variations.length===0 ? <div className="empty"><p>No variations logged for this site yet.</p><button className="btn primary" onClick={onLog}>+ Log variation</button></div>
+        : <Tracker variations={variations} onOpen={onOpen}/>
+    ) : tab==="boq" ? (
+      <BoqPanel project={project} boq={boq} canManage={canManage} onSaveBoq={onSaveBoq}/>
+    ) : (canManage && tab==="payments") ? (
+      <PaymentsPanel project={project} payments={payments} canManage={canManage} onSave={onSavePayments}/>
+    ) : (canManage && tab==="spend") ? (
+      <CostsPanel project={project} costs={costs} canManage={canManage} onSave={onSaveCosts}/>
+    ) : (canManage && tab==="contract") ? (
+      <ContractPanel project={project} readOnly={!canManage} onSave={onSaveProject}/>
+    ) : (
+      <Tracker variations={variations} onOpen={onOpen}/>
+    )}
+    {canManage && <div style={{marginTop:26}}><button className="btn danger sm" onClick={onDeleteProject}>Delete site</button></div>}
+  </>);
+}
+
+function Tracker({variations,onOpen}){
+  const a=useMemo(()=>{
+    const cat={measured:0,labour:0,plant:0,materials:0,fuel:0,oandp:0,total:0}; const byClient={};
+    const rows=variations.map(t=>{const x=totals(t);cat.measured+=x.measured;cat.labour+=x.labour;cat.plant+=x.plant;cat.materials+=x.materials;cat.fuel+=x.fuel;cat.oandp+=x.oandp;cat.total+=x.total;byClient[t.client||"Unassigned"]=(byClient[t.client||"Unassigned"]||0)+x.total;return {t,x};});
+    return {cat,byClient,rows};
+  },[variations]);
+  return (<>
+    <div className="ss-title"><h2>VARIATION ACCOUNT SCHEDULE</h2><p>Variation cost summary &amp; client tracker</p></div>
+    <div className="ss-wrap"><table className="ss">
+      <thead><tr><th>Ref</th><th>Date</th><th>Client</th><th>VO / Ref</th><th className="ss-desc">Description of works</th>
+        <th className="r">Measured £</th><th className="r">Labour £</th><th className="r">Plant £</th><th className="r">Mat'ls £</th><th className="r">Fuel £</th><th className="r">O&amp;P £</th><th className="r">Total £</th></tr></thead>
+      <tbody>
+        {a.rows.map(({t,x})=>(<tr key={t.id} className="ss-click" onClick={()=>onOpen(t)}>
+          <td className="b">{t.sheetNo}</td><td>{fmtDate(t.date)}</td><td>{t.client||"—"}</td><td>{t.voRef||"—"}</td><td className="ss-desc">{t.description||"—"}</td>
+          <td className="r">{f2(x.measured)}</td><td className="r">{f2(x.labour)}</td><td className="r">{f2(x.plant)}</td><td className="r">{f2(x.materials)}</td><td className="r">{f2(x.fuel)}</td><td className="r">{f2(x.oandp)}</td><td className="r b">{f2(x.total)}</td>
+        </tr>))}
+        <tr className="ss-grand"><td colSpan={5}>GRAND TOTAL</td>
+          <td className="r">{f2(a.cat.measured)}</td><td className="r">{f2(a.cat.labour)}</td><td className="r">{f2(a.cat.plant)}</td><td className="r">{f2(a.cat.materials)}</td><td className="r">{f2(a.cat.fuel)}</td><td className="r">{f2(a.cat.oandp)}</td><td className="r">{f2(a.cat.total)}</td></tr>
+      </tbody>
+    </table></div>
+    <div className="totals-2">
+      <div className="mini"><div className="mini-head">Totals by client</div><div className="ss-wrap"><table className="ss narrow"><thead><tr><th>Client</th><th className="r">Total £</th></tr></thead><tbody>{Object.entries(a.byClient).map(([c,v])=>(<tr key={c}><td>{c}</td><td className="r">{f2(v)}</td></tr>))}</tbody></table></div></div>
+      <div className="mini"><div className="mini-head">Totals by category</div><div className="ss-wrap"><table className="ss narrow"><tbody>
+        <tr><td>Measured (BOQ)</td><td className="r">{f2(a.cat.measured)}</td></tr>
+        <tr><td>Labour</td><td className="r">{f2(a.cat.labour)}</td></tr><tr><td>Plant</td><td className="r">{f2(a.cat.plant)}</td></tr>
+        <tr><td>Materials</td><td className="r">{f2(a.cat.materials)}</td></tr><tr><td>Fuel</td><td className="r">{f2(a.cat.fuel)}</td></tr>
+        <tr><td>Overheads &amp; Profit</td><td className="r">{f2(a.cat.oandp)}</td></tr>
+        <tr className="ss-grand"><td>TOTAL</td><td className="r">{f2(a.cat.total)}</td></tr>
+      </tbody></table></div></div>
+    </div>
+  </>);
+}
+
+/* ===== BOQ panel + importer ===== */
+function BoqPanel({project,boq,canManage,onSaveBoq}){
+  const [mode,setMode]=useState(null); // 'ai' | 'manual'
+  const [q,setQ]=useState("");
+  const filtered=useMemo(()=>{const s=q.trim().toLowerCase();if(!s)return boq;return boq.filter(it=>(it.ref+" "+it.desc).toLowerCase().includes(s));},[boq,q]);
+  const value=useMemo(()=>boq.reduce((a,it)=>a+(Number(it.rate)||0)*(Number(it.qty)||0),0),[boq]);
+  const doSave=(items)=>{onSaveBoq(project.id,items);setMode(null);};
+  return (<>
+    {mode==="ai" && <BoqAIImport onClose={()=>setMode(null)} onImport={doSave}/>}
+    {mode==="manual" && <BoqImport onClose={()=>setMode(null)} onImport={doSave}/>}
+    {boq.length===0 ? (
+      <div className="empty">
+        <p>No rate glossary loaded for this site.</p>
+        {canManage?(<>
+          <p className="muted">Upload the site's Bill of Quantities — the rates are extracted and saved as this job's rate glossary, locked to this site and used to value variations.</p>
+          <div style={{display:"flex",gap:10,justifyContent:"center",flexWrap:"wrap",marginTop:16}}>
+            <button className="btn primary" onClick={()=>setMode("ai")}>Extract rates with AI</button>
+            <button className="btn ghost" onClick={()=>setMode("manual")}>Map columns manually</button>
+          </div>
+        </>):<p className="muted">No BOQ has been loaded for this site yet — ask your commercial team to upload it.</p>}
+      </div>
+    ):(<>
+      <div className="toolbar">
+        <input className="search" placeholder="Search glossary (ref or description)…" value={q} onChange={e=>setQ(e.target.value)}/>
+        <span className="pill">{boq.length} rates</span>
+        <span className="pill">BOQ value {gbp(value)}</span>
+        {canManage&&<button className="btn ghost sm" onClick={()=>{if(confirm("Replace this site's rate glossary with a new AI extraction?"))setMode("ai");}}>Re-extract (AI)</button>}
+        {canManage&&<button className="btn ghost sm" onClick={()=>{if(confirm("Replace this site's rate glossary with a manual import?"))setMode("manual");}}>Manual</button>}
+      </div>
+      <div className="ss-wrap"><table className="ss">
+        <thead><tr><th>Ref</th><th className="ss-desc">Description</th><th>Unit</th><th className="r">Qty</th><th className="r">Rate £</th><th className="r">Amount £</th></tr></thead>
+        <tbody>{filtered.slice(0,500).map((it,i)=>(<tr key={i}><td className="b">{it.ref||"—"}</td><td className="ss-desc">{it.desc}</td><td>{it.unit||"—"}</td><td className="r">{it.qty!==""&&it.qty!=null?f2(it.qty):"—"}</td><td className="r">{f2(it.rate)}</td><td className="r">{f2((Number(it.rate)||0)*(Number(it.qty)||0))}</td></tr>))}</tbody>
+      </table></div>
+      {filtered.length>500 && <p className="muted small" style={{marginTop:8}}>Showing first 500 of {filtered.length} matches — refine the search to narrow.</p>}
+    </>)}
+  </>);
+}
+
+function BoqAIImport({onClose,onImport}){
+  const [file,setFile]=useState(null);
+  const [key,setKey]=useState("");
+  const [saveKey,setSaveKey]=useState(true);
+  const [editKey,setEditKey]=useState(!getAiKey());
+  const [busy,setBusy]=useState(false);
+  const [err,setErr]=useState("");
+  const [items,setItems]=useState(null);
+  const proxy=aiProxyEnabled();
+  const savedExists=!proxy && !!getAiKey();
+
+  function resetKey(){ localStorage.removeItem("dw_aikey"); setKey(""); setEditKey(true); }
+
+  async function run(){
+    setErr(""); if(!file){setErr("Choose a BOQ file first.");return;}
+    const useKey = proxy ? "" : (editKey ? key.trim() : getAiKey());
+    if(!proxy && !useKey){setErr("An Anthropic API key is needed to read the document.");return;}
+    if(!proxy && editKey && saveKey && key.trim()) localStorage.setItem("dw_aikey",key.trim());
+    setBusy(true);
+    try{ const out=await aiExtractBoq(file,useKey); setItems(out); if(out.length===0)setErr("The reader returned no priceable rates — try the manual importer for this layout."); }
+    catch(e){ setErr(String(e.message||e)); }
+    setBusy(false);
+  }
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="editor wide" onClick={e=>e.stopPropagation()}>
+        <div className="ed-band"><button className="link" onClick={onClose}>Cancel</button><span className="ed-no">Extract BOQ with AI</span><span style={{width:40}}/></div>
+        <div className="ed-scroll">
+          {err&&<div className="err">{err}</div>}
+          <div className="block">
+            <div className="sec-bar"><h3>1 · BOQ document</h3></div>
+            <input type="file" accept=".xlsx,.xls,.csv,.pdf" onChange={e=>{setFile(e.target.files[0]);setItems(null);}}/>
+            <p className="muted small" style={{marginTop:8}}>Accepts Excel, CSV or PDF. Claude reads the document and extracts the rate items, skipping headings, sub-totals and page furniture.</p>
+          </div>
+
+          {!proxy && (
+            <div className="block">
+              <div className="sec-bar"><h3>2 · Anthropic API key</h3></div>
+              {savedExists && !editKey ? (
+                <div className="filerow"><span className="pill">Key saved on this device ✓</span><button className="btn ghost sm" onClick={resetKey}>Reset / change key</button></div>
+              ):(<>
+                <input className="inp" type="password" placeholder="sk-ant-…" value={key} onChange={e=>setKey(e.target.value)}/>
+                <label className="muted small" style={{display:"flex",gap:6,alignItems:"center",marginTop:8}}><input type="checkbox" checked={saveKey} onChange={e=>setSaveKey(e.target.checked)}/> Remember on this device</label>
+                {savedExists && <button className="link-sm" style={{marginTop:6}} onClick={()=>{setEditKey(false);setKey("");}}>Keep existing saved key</button>}
+                <p className="muted small" style={{marginTop:8}}>Stored only in this browser, never in the website file. For a public rollout, set an AI proxy so no key is needed here.</p>
+              </>)}
+            </div>
+          )}
+
+          <button className="btn primary wide" onClick={run} disabled={busy}>{busy?"Reading BOQ…":"Extract rates"}</button>
+
+          {items && items.length>0 && (
+            <div className="block" style={{marginTop:14}}>
+              <div className="sec-bar"><h3>Extracted rates</h3><span className="pill">{items.length} items</span></div>
+              <div className="ss-wrap"><table className="ss"><thead><tr><th>Ref</th><th className="ss-desc">Description</th><th>Unit</th><th className="r">Qty</th><th className="r">Rate £</th></tr></thead>
+                <tbody>{items.slice(0,8).map((it,i)=>(<tr key={i}><td className="b">{it.ref||"—"}</td><td className="ss-desc">{it.desc}</td><td>{it.unit||"—"}</td><td className="r">{it.qty!==""?f2(it.qty):"—"}</td><td className="r">{f2(it.rate)}</td></tr>))}</tbody></table></div>
+              {items.length>8 && <p className="muted small" style={{marginTop:6}}>+ {items.length-8} more.</p>}
+              <button className="btn primary wide" style={{marginTop:12}} onClick={()=>onImport(items)}>Save {items.length} rates to this job's glossary</button>
+              <p className="muted small" style={{marginTop:8}}>Tip: spot-check a few rates against the source — AI extraction is strong but not infallible on unusual layouts.</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function BoqImport({onClose,onImport}){
+  const [rows,setRows]=useState(null);
+  const [sheets,setSheets]=useState([]);
+  const [wb,setWb]=useState(null);
+  const [sheet,setSheet]=useState("");
+  const [headerRow,setHeaderRow]=useState(1);
+  const [map,setMap]=useState({ref:-1,desc:-1,unit:-1,qty:-1,rate:-1});
+  const [err,setErr]=useState("");
+
+  function onFile(e){
+    setErr(""); const file=e.target.files[0]; if(!file)return;
+    if(!window.XLSX){setErr("Spreadsheet reader didn't load — check your connection and reopen.");return;}
+    const r=new FileReader();
+    r.onload=(ev)=>{ try{ const w=window.XLSX.read(ev.target.result,{type:"array"}); setWb(w); setSheets(w.SheetNames); pick(w,w.SheetNames[0]); }catch(ex){setErr("Couldn't read that file. Use .xlsx, .xls or .csv.");} };
+    r.readAsArrayBuffer(file);
+  }
+  function pick(w,name){ setSheet(name); const ws=w.Sheets[name]; const arr=window.XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""}); setRows(arr); setMap({ref:-1,desc:-1,unit:-1,qty:-1,rate:-1}); setHeaderRow(1); }
+
+  const header = rows && rows[headerRow-1] ? rows[headerRow-1] : [];
+  const colCount = rows ? rows.reduce((m,r)=>Math.max(m,r.length),0) : 0;
+  const colLetter=(i)=>{let s="";i++;while(i>0){s=String.fromCharCode(65+(i-1)%26)+s;i=Math.floor((i-1)/26);}return s;};
+  const colOpts = Array.from({length:colCount},(_,i)=>({i,label:colLetter(i)+(header[i]!=null&&header[i]!==""?" — "+String(header[i]).slice(0,24):"")}));
+
+  const preview = useMemo(()=>{
+    if(!rows||map.desc<0||map.rate<0)return null;
+    const out=[];
+    for(let r=headerRow;r<rows.length;r++){
+      const row=rows[r]; const desc=String(row[map.desc]==null?"":row[map.desc]).trim(); const rate=numOf(row[map.rate]);
+      if(!desc||!isFinite(rate))continue;
+      out.push({ref:map.ref>=0?String(row[map.ref]==null?"":row[map.ref]).trim():"",desc,unit:map.unit>=0?String(row[map.unit]==null?"":row[map.unit]).trim():"",qty:map.qty>=0?(isFinite(numOf(row[map.qty]))?numOf(row[map.qty]):""):"",rate});
+    }
+    return out;
+  },[rows,map,headerRow]);
+
+  const Sel=({k,label,req})=>(
+    <label className="field"><span className="flabel">{label}{req?" *":""}</span>
+      <select className="inp" value={map[k]} onChange={e=>setMap(m=>({...m,[k]:parseInt(e.target.value,10)}))}>
+        <option value={-1}>{req?"— select —":"(none)"}</option>
+        {colOpts.map(o=><option key={o.i} value={o.i}>{o.label}</option>)}
+      </select>
+    </label>
+  );
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="editor wide" onClick={e=>e.stopPropagation()}>
+        <div className="ed-band"><button className="link" onClick={onClose}>Cancel</button><span className="ed-no">Import BOQ</span><span style={{width:40}}/></div>
+        <div className="ed-scroll">
+          {err&&<div className="err">{err}</div>}
+          <div className="block">
+            <div className="sec-bar"><h3>1 · Choose file</h3></div>
+            <input type="file" accept=".xlsx,.xls,.csv" onChange={onFile}/>
+            {sheets.length>0 && (
+              <div className="row2" style={{marginTop:12}}>
+                <label className="field"><span className="flabel">Sheet</span><select className="inp" value={sheet} onChange={e=>pick(wb,e.target.value)}>{sheets.map(s=><option key={s} value={s}>{s}</option>)}</select></label>
+                <label className="field"><span className="flabel">Header row #</span><input className="inp num-in" type="number" min={1} value={headerRow} onChange={e=>setHeaderRow(Math.max(1,parseInt(e.target.value||"1",10)))}/></label>
+              </div>
+            )}
+          </div>
+
+          {rows && (
+            <div className="block">
+              <div className="sec-bar"><h3>2 · Preview & map columns</h3></div>
+              <div className="preview-grid"><table><thead><tr><th>#</th>{Array.from({length:colCount},(_,i)=><th key={i}>{colLetter(i)}</th>)}</tr></thead>
+                <tbody>{rows.slice(0,12).map((r,ri)=>(<tr key={ri}><th>{ri+1}</th>{Array.from({length:colCount},(_,ci)=><td key={ci}>{r[ci]==null?"":String(r[ci])}</td>)}</tr>))}</tbody></table></div>
+              <p className="muted small">Row {headerRow} is treated as the header; items are read below it. A row counts as an item only if it has a description and a numeric rate — section headings and subtotals are skipped automatically.</p>
+              <div className="maprow">
+                <Sel k="ref" label="Ref / item no"/>
+                <Sel k="desc" label="Description" req/>
+                <Sel k="unit" label="Unit"/>
+                <Sel k="qty" label="Qty"/>
+                <Sel k="rate" label="Rate £" req/>
+              </div>
+            </div>
+          )}
+
+          {preview && (
+            <div className="block">
+              <div className="sec-bar"><h3>3 · Import</h3><span className="pill">{preview.length} priceable items</span></div>
+              {preview.length>0 ? (<>
+                <div className="ss-wrap"><table className="ss"><thead><tr><th>Ref</th><th className="ss-desc">Description</th><th>Unit</th><th className="r">Qty</th><th className="r">Rate £</th></tr></thead>
+                  <tbody>{preview.slice(0,6).map((it,i)=>(<tr key={i}><td className="b">{it.ref||"—"}</td><td className="ss-desc">{it.desc}</td><td>{it.unit||"—"}</td><td className="r">{it.qty!==""?f2(it.qty):"—"}</td><td className="r">{f2(it.rate)}</td></tr>))}</tbody></table></div>
+                <button className="btn primary wide" style={{marginTop:12}} onClick={()=>onImport(preview)}>Import {preview.length} items to this site</button>
+              </>):<p className="muted">No priceable rows found with that mapping — check the Description and Rate columns.</p>}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ContractPanel({project,readOnly,onSave}){
+  const [c,setC]=useState({sum:"",ref:"",notes:"",retentionPct:"",pcDate:"",dlpDate:"",defaultTerms:30,defectsMonths:"",file:null,...(project.contract||{})});
+  const set=(k,v)=>setC(x=>({...x,[k]:v}));
+  const [rawFile,setRawFile]=useState(null);
+  const [upBusy,setUpBusy]=useState(false);
+  const [aiBusy,setAiBusy]=useState(false);
+  const [aiErr,setAiErr]=useState(""); const [aiMsg,setAiMsg]=useState(""); const [saveMsg,setSaveMsg]=useState("");
+  const [aiKey,setAiKey]=useState("");
+  const proxy=aiProxyEnabled(); const needKey=!proxy && !getAiKey();
+
+  async function pickFile(file){
+    if(!file)return; setAiErr("");setAiMsg(""); setRawFile(file); setUpBusy(true);
+    try{ const old=c.file; const f=await uploadDoc(file,project.id); setC(x=>({...x,file:f})); removeDoc(old); }
+    catch(e){ setAiErr("Upload failed: "+(e.message||e)); }
+    setUpBusy(false);
+  }
+  function clearFile(){ removeDoc(c.file); setC(x=>({...x,file:null})); setRawFile(null); }
+
+  function mergeTerms(x,o){ const n={...x};
+    if(o.retentionPct!=null&&o.retentionPct!=="")n.retentionPct=o.retentionPct;
+    if(o.paymentTermsDays!=null&&o.paymentTermsDays!=="")n.defaultTerms=o.paymentTermsDays;
+    if(o.defectsMonths!=null&&o.defectsMonths!=="")n.defectsMonths=o.defectsMonths;
+    if(o.summary)n.notes=(n.notes?n.notes+"\n\n":"")+"AI-read terms: "+o.summary;
+    if(n.pcDate&&!n.dlpDate&&n.defectsMonths)n.dlpDate=addMonths(n.pcDate,n.defectsMonths);
+    return n;
+  }
+  async function extract(){
+    setAiErr("");setAiMsg("");setSaveMsg("");
+    if(!rawFile){setAiErr("Choose the contract PDF first, then extract.");return;}
+    const key=proxy?"":(getAiKey()||aiKey.trim());
+    if(!proxy&&!key){setAiErr("Enter your Anthropic API key to read the contract.");return;}
+    if(!proxy&&aiKey.trim())localStorage.setItem("dw_aikey",aiKey.trim());
+    setAiBusy(true);
+    try{ const o=await aiExtractContract(rawFile,key); const merged=mergeTerms(c,o); setC(merged);
+      const f=[]; if(o.paymentTermsDays!=null)f.push(o.paymentTermsDays+"-day terms"); if(o.retentionPct!=null)f.push(o.retentionPct+"% retention"); if(o.defectsMonths!=null)f.push(o.defectsMonths+"-month defects");
+      const err=await onSave({...project,contract:merged});
+      setAiMsg(err?("Read the contract but couldn't save it: "+(err.message||err)):("Saved"+(f.length?" — "+f.join(", "):", but no clear terms were found")+"."));
+    }catch(e){ setAiErr(String(e.message||e)); }
+    setAiBusy(false);
+  }
+  async function saveAll(){ setSaveMsg(""); const err=await onSave({...project,contract:c}); setSaveMsg(err?("Couldn't save: "+(err.message||err)):"Saved."); }
+  const hd={fontSize:13,letterSpacing:".1em",textTransform:"uppercase"};
+
+  return (
+    <div className="panel">
+      <label className="field"><span className="flabel">Contract / awarded sum £</span><input className="inp num-in" type="number" inputMode="decimal" value={c.sum} disabled={readOnly} onChange={e=>set("sum",e.target.value)}/></label>
+      <label className="field"><span className="flabel">Contract / order ref</span><input className="inp" value={c.ref} disabled={readOnly} onChange={e=>set("ref",e.target.value)}/></label>
+
+      <div className="sec-bar" style={{marginTop:6}}><h3 style={hd}>Contract document</h3></div>
+      {!readOnly ? <FileField label="Upload contract (PDF)" file={c.file} busy={upBusy} onPick={pickFile} onClear={clearFile}/> : <div className="field"><span className="flabel">Contract</span><DocLink f={c.file}>{c.file?c.file.name:"—"}</DocLink></div>}
+      {!readOnly && (<>
+        {needKey && <label className="field"><span className="flabel">Anthropic API key</span><input className="inp" type="password" placeholder="sk-ant-…" value={aiKey} onChange={e=>setAiKey(e.target.value)}/></label>}
+        <button className="btn dark sm" disabled={aiBusy||upBusy||!rawFile} onClick={extract}>{aiBusy?"Reading contract…":"Extract T&Cs with AI"}</button>
+        {aiErr&&<div className="err" style={{marginTop:10}}>{aiErr}</div>}
+        {aiMsg&&<div className="ok" style={{marginTop:10}}>{aiMsg}</div>}
+        <p className="muted small" style={{marginTop:8}}>Upload the signed subcontract/order as a PDF and let AI pull the payment terms, retention and defects period into the fields below. Always check the figures before saving.</p>
+      </>)}
+
+      <div className="sec-bar" style={{marginTop:10}}><h3 style={hd}>Payment & retention</h3></div>
+      <div className="row2">
+        <label className="field"><span className="flabel">Payment terms (days)</span><input className="inp num-in" type="number" value={c.defaultTerms} disabled={readOnly} onChange={e=>set("defaultTerms",e.target.value)}/></label>
+        <label className="field"><span className="flabel">Retention %</span><input className="inp num-in" type="number" inputMode="decimal" value={c.retentionPct} disabled={readOnly} onChange={e=>set("retentionPct",e.target.value)}/></label>
+      </div>
+      <div className="row2">
+        <label className="field"><span className="flabel">Defects period (months)</span><input className="inp num-in" type="number" value={c.defectsMonths} disabled={readOnly} onChange={e=>set("defectsMonths",e.target.value)}/></label>
+        <label className="field"><span className="flabel">Practical completion date</span><input className="inp" type="date" value={c.pcDate} disabled={readOnly} onChange={e=>{const v=e.target.value;setC(x=>({...x,pcDate:v,dlpDate:x.dlpDate||(x.defectsMonths?addMonths(v,x.defectsMonths):"")}));}}/></label>
+      </div>
+      <div className="row2">
+        <label className="field"><span className="flabel">End of defects date</span><input className="inp" type="date" value={c.dlpDate} disabled={readOnly} onChange={e=>set("dlpDate",e.target.value)}/></label>
+        <div className="field"/>
+      </div>
+
+      <label className="field"><span className="flabel">Notes</span><textarea className="inp" rows={4} value={c.notes} disabled={readOnly} onChange={e=>set("notes",e.target.value)}/></label>
+      {readOnly ? <p className="muted small">Contract details are managed by the commercial team.</p>
+        : <><button className="btn primary" onClick={saveAll}>Save contract details</button>
+          {saveMsg&&<span className="ok" style={{marginLeft:12}}>{saveMsg}</span>}
+          <p className="muted small" style={{marginTop:12}}>Payment terms pre-fill new applications' due dates; retention % and the defects period drive the retention release tracker.</p></>}
+    </div>
+  );
+}
+
+function DocLink({f,children}){
+  async function open(e){ e.preventDefault(); e.stopPropagation(); if(!f)return; try{ const url=await docSignedUrl(f); if(url)window.open(url,"_blank","noopener"); }catch(ex){ alert("Couldn't open file: "+(ex.message||ex)); } }
+  if(!f)return <span className="muted">—</span>;
+  return <a className="filelink" href="#" onClick={open}>{children||f.name||"view"}</a>;
+}
+
+function DueBadge({p}){
+  const due=paymentDue(p); if(!due)return <span className="muted">—</span>;
+  const owed=paymentOwed(p); const d=daysBetween(todayISO(),due); let chip=null;
+  if(owed>0.01){ if(d<0)chip=<span className="chip chip-dispute" style={{marginLeft:6}}>{Math.abs(d)}d over</span>; else if(d<=7)chip=<span className="chip chip-sub" style={{marginLeft:6}}>{d}d</span>; }
+  return <span style={{whiteSpace:"nowrap"}}>{fmtDate(due)}{chip}</span>;
+}
+function InvoiceDueBadge({p}){
+  const due=p.invoiceDue||p.date; if(!due)return <span className="muted">—</span>;
+  const pending=!["Certified","Part-paid","Paid"].includes(p.status);
+  const d=daysBetween(todayISO(),due); let chip=null;
+  if(pending){ if(d<0)chip=<span className="chip chip-dispute" style={{marginLeft:6}}>send now</span>; else if(d<=7)chip=<span className="chip chip-sub" style={{marginLeft:6}}>in {d}d</span>; }
+  return <span style={{whiteSpace:"nowrap"}}>{fmtDate(due)}{chip}</span>;
+}
+function ReleaseBadge({date}){ if(!date)return null; const d=daysBetween(todayISO(),date); if(d<0)return <span className="chip chip-dispute">release due</span>; if(d<=30)return <span className="chip chip-sub">in {d}d</span>; return null; }
+
+function PaymentsPanel({project,payments,canManage,onSave}){
+  const [editing,setEditing]=useState(null);
+  const [importing,setImporting]=useState(false);
+  const t=payTotals(payments);
+  const retPct=Number(project.contract&&project.contract.retentionPct)||0;
+  const held=retPct>0?t.certified*(retPct/100):0; const half=held/2;
+  const pcDate=project.contract&&project.contract.pcDate; const dlpDate=project.contract&&project.contract.dlpDate;
+  const save=(rec)=>{const recs=payments.slice();const i=recs.findIndex(r=>r.id===rec.id);if(i>=0)recs[i]=rec;else recs.push(rec);onSave(project.id,recs);setEditing(null);};
+  const remove=(id)=>{const rec=payments.find(r=>r.id===id);if(rec){removeDoc(rec.billFile);removeDoc(rec.noticeFile);}onSave(project.id,payments.filter(r=>r.id!==id));setEditing(null);};
+  return (<>
+    {editing && <PaymentModal record={editing} projectId={project.id} onClose={()=>setEditing(null)} onSave={save} onDelete={remove}/>}
+    {importing && <CertImport payments={payments} onClose={()=>setImporting(false)} onApply={(next)=>onSave(project.id,next)}/>}
+    <div className="pay-strip">
+      <div className="ov"><div className="k">Invoiced / applied</div><div className="v mono">{gbp(t.applied)}</div></div>
+      <div className="ov"><div className="k">Certified</div><div className="v mono">{gbp(t.certified)}</div></div>
+      <div className="ov"><div className="k">Paid to date</div><div className="v mono">{gbp(t.paid)}</div></div>
+      <div className="ov"><div className="k">Outstanding</div><div className="v mono">{gbp(t.outstanding)}</div></div>
+      <div className="ov" style={t.overdue>0?{borderBottomColor:"var(--red)"}:null}><div className="k" style={t.overdue>0?{color:"#ff8b80"}:null}>Overdue</div><div className="v mono">{gbp(t.overdue)}</div></div>
+    </div>
+
+    {retPct>0 && (
+      <div className="panel" style={{maxWidth:"none",marginBottom:18}}>
+        <div className="mini-head">Retention — {retPct}% of certified</div>
+        <div className="ss-wrap"><table className="ss narrow"><tbody>
+          <tr><td>Held to date</td><td className="r b">{gbp(held)}</td><td></td></tr>
+          <tr><td>First release · practical completion {pcDate?"("+fmtDate(pcDate)+")":"(date not set)"}</td><td className="r">{gbp(half)}</td><td><ReleaseBadge date={pcDate}/></td></tr>
+          <tr><td>Final release · end of defects {dlpDate?"("+fmtDate(dlpDate)+")":"(date not set)"}</td><td className="r">{gbp(half)}</td><td><ReleaseBadge date={dlpDate}/></td></tr>
+        </tbody></table></div>
+      </div>
+    )}
+
+    {canManage && <div style={{marginBottom:14,display:"flex",gap:8,flexWrap:"wrap"}}><button className="btn primary" onClick={()=>setEditing(blankPayment(payments,project.contract&&project.contract.defaultTerms))}>+ Add application / notice</button><button className="btn ghost sm" onClick={()=>setImporting(true)}>Import certified from Excel</button></div>}
+    {payments.length===0 ? (
+      <div className="empty"><p>No payment applications tracked yet.</p>{canManage?<p className="muted">Add an application, set its due date, then upload the client's payment notice to track certified, paid and what's overdue.</p>:<p className="muted">Payments are managed by the commercial team.</p>}{canManage&&<button className="btn primary" onClick={()=>setEditing(blankPayment(payments,project.contract&&project.contract.defaultTerms))}>+ Add application / notice</button>}</div>
+    ):(
+      <div className="ss-wrap"><table className="ss">
+        <thead><tr><th>No</th><th>Applied</th><th>Invoice due</th><th>Payment due</th><th className="ss-desc">Period / description</th><th className="r">Applied £</th><th className="r">Certified £</th><th className="r">Paid £</th><th className="r">Outstanding £</th><th>Status</th><th>Bill</th><th>Notice</th></tr></thead>
+        <tbody>
+          {payments.map(p=>{const out=(Number(p.certified)||0)-(Number(p.paid)||0);return (
+            <tr key={p.id} className={canManage?"ss-click":""} onClick={canManage?()=>setEditing(p):undefined}>
+              <td className="b">{p.no}</td><td>{fmtDate(p.date)}</td><td><InvoiceDueBadge p={p}/></td><td><DueBadge p={p}/></td><td className="ss-desc">{p.desc||"—"}</td>
+              <td className="r">{f2(p.applied)}</td><td className="r">{f2(p.certified)}</td><td className="r">{f2(p.paid)}</td><td className="r b">{f2(out)}</td>
+              <td>{p.status}</td><td><DocLink f={p.billFile}>view</DocLink></td><td><DocLink f={p.noticeFile}>view</DocLink></td>
+            </tr>);})}
+          <tr className="ss-grand"><td colSpan={5}>TOTAL</td><td className="r">{f2(t.applied)}</td><td className="r">{f2(t.certified)}</td><td className="r">{f2(t.paid)}</td><td className="r">{f2(t.outstanding)}</td><td colSpan={3}></td></tr>
+        </tbody>
+      </table></div>
+    )}
+  </>);
+}
+
+function PaymentModal({record,projectId,onClose,onSave,onDelete}){
+  const [p,setP]=useState(record); const [err,setErr]=useState(""); const [busy,setBusy]=useState("");
+  const set=(k,v)=>setP(x=>({...x,[k]:v}));
+  async function upload(field,file){ if(!file)return; setErr(""); if(!sb&&file.size>5*1024*1024)setErr("That file is over 5 MB — in Demo mode keep documents smaller, or use Synced mode."); setBusy(field); try{ const old=p[field]; const f=await uploadDoc(file,projectId); set(field,f); removeDoc(old); }catch(e){ setErr("Upload failed: "+(e.message||e)); } setBusy(""); }
+  const clear=(field)=>{ removeDoc(p[field]); set(field,null); };
+  const out=(Number(p.certified)||0)-(Number(p.paid)||0);
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="editor" onClick={e=>e.stopPropagation()}>
+        <div className="ed-band"><button className="link" onClick={onClose}>‹ Back</button><span className="ed-no">{p.no}</span><button className="link strong" onClick={()=>onSave(p)}>Save</button></div>
+        <div className="ed-scroll">
+          {err&&<div className="err">{err}</div>}
+          <section className="block">
+            <div className="row2"><Field label="No" value={p.no} onChange={v=>set("no",v)}/><Field label="Application date" type="date" value={p.date} onChange={v=>setP(x=>({...x,date:v,dueDate:addDays(v,(x.terms==null||x.terms==="")?30:x.terms)}))}/></div>
+            <div className="row2"><Field label="Invoice / notice due (send by)" type="date" value={p.invoiceDue||p.date} onChange={v=>set("invoiceDue",v)}/><Field label="Payment terms (days)" type="number" value={p.terms} onChange={v=>setP(x=>({...x,terms:v,dueDate:addDays(x.date,v)}))}/></div>
+            <Field label="Payment due date" type="date" value={p.dueDate||paymentDue(p)} onChange={v=>set("dueDate",v)}/>
+            <Field label="Period / description" value={p.desc} onChange={v=>set("desc",v)}/>
+            <div className="row2"><Field label="Applied / invoiced £" type="number" value={p.applied} onChange={v=>set("applied",v)}/><SelectField label="Status" value={p.status} options={["Applied","Certified","Part-paid","Paid","Disputed"]} onChange={v=>set("status",v)}/></div>
+            <div className="row2"><Field label="Certified £ (from notice)" type="number" value={p.certified} onChange={v=>set("certified",v)}/><Field label="Paid to date £" type="number" value={p.paid} onChange={v=>set("paid",v)}/></div>
+          </section>
+          <section className="block">
+            <div className="sec-bar"><h3>Documents</h3></div>
+            <FileField label="Bill / application" file={p.billFile} busy={busy==="billFile"} onPick={f=>upload("billFile",f)} onClear={()=>clear("billFile")}/>
+            <FileField label="Client payment notice" file={p.noticeFile} busy={busy==="noticeFile"} onPick={f=>upload("noticeFile",f)} onClear={()=>clear("noticeFile")}/>
+            <p className="muted small">Upload the bill you issued and the client's payment notice (PDF or image). {sb?"Files are stored securely in your project's document store.":"In Demo mode files are held in this browser."}</p>
+          </section>
+          <button className="btn danger wide" onClick={()=>{if(confirm("Delete this entry?"))onDelete(p.id);}}>Delete entry</button>
+        </div>
+        <div className="docket">
+          <div className="docket-rows"><span>Certified</span><span className="num">{gbp(p.certified)}</span><span>Paid</span><span className="num">{gbp(p.paid)}</span></div>
+          <div className="docket-total"><span>Outstanding</span><span className="num big">{gbp(out)}</span></div>
+          <button className="btn primary wide" onClick={()=>onSave(p)}>Save entry</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function FileField({label,file,busy,onPick,onClear}){
+  return (
+    <div className="field"><span className="flabel">{label}</span>
+      {busy ? <p className="muted small">Uploading…</p>
+        : file ? (<div className="filerow"><DocLink f={file}>{file.name}</DocLink><button className="link-sm" onClick={onClear}>Remove</button></div>)
+        : (<input type="file" accept=".pdf,.png,.jpg,.jpeg" onChange={e=>onPick(e.target.files[0])}/>)}
+    </div>
+  );
+}
+
+function CostsPanel({project,costs,canManage,onSave}){
+  const [editing,setEditing]=useState(null);
+  const t=costTotals(costs);
+  const save=(rec)=>{const recs=costs.slice();const i=recs.findIndex(r=>r.id===rec.id);if(i>=0)recs[i]=rec;else recs.push(rec);onSave(project.id,recs);setEditing(null);};
+  const remove=(id)=>{const rec=costs.find(r=>r.id===id);if(rec)removeDoc(rec.file);onSave(project.id,costs.filter(r=>r.id!==id));setEditing(null);};
+  return (<>
+    {editing && <CostModal record={editing} projectId={project.id} onClose={()=>setEditing(null)} onSave={save} onDelete={remove}/>}
+    <div className="pay-strip">
+      <div className="ov"><div className="k">Total spend</div><div className="v mono">{gbp(t.total)}</div></div>
+      <div className="ov"><div className="k">Materials</div><div className="v mono">{gbp(t.Materials)}</div></div>
+      <div className="ov"><div className="k">Labour</div><div className="v mono">{gbp(t.Labour)}</div></div>
+      <div className="ov"><div className="k">Plant</div><div className="v mono">{gbp(t.Plant)}</div></div>
+    </div>
+    {canManage && <div style={{marginBottom:14}}><button className="btn primary" onClick={()=>setEditing(blankCost())}>+ Add cost / invoice</button></div>}
+    {costs.length===0 ? (
+      <div className="empty"><p>No costs logged for this site yet.</p>{canManage&&(<><p className="muted">Dump your materials, labour and plant invoices here. The total feeds the true profit margin on the overview.</p><button className="btn primary" onClick={()=>setEditing(blankCost())}>+ Add cost / invoice</button></>)}</div>
+    ):(
+      <div className="ss-wrap"><table className="ss">
+        <thead><tr><th>Date</th><th>Category</th><th>Supplier</th><th className="ss-desc">Description</th><th className="r">Amount £</th><th>Invoice</th></tr></thead>
+        <tbody>
+          {costs.map(c=>(<tr key={c.id} className={canManage?"ss-click":""} onClick={canManage?()=>setEditing(c):undefined}>
+            <td>{fmtDate(c.date)}</td><td>{c.category}</td><td>{c.supplier||"—"}</td><td className="ss-desc">{c.desc||"—"}</td><td className="r b">{f2(c.amount)}</td><td><DocLink f={c.file}>view</DocLink></td>
+          </tr>))}
+          <tr className="ss-grand"><td colSpan={4}>TOTAL SPEND</td><td className="r">{f2(t.total)}</td><td></td></tr>
+        </tbody>
+      </table></div>
+    )}
+  </>);
+}
+
+function CostModal({record,projectId,onClose,onSave,onDelete}){
+  const [c,setC]=useState(record); const [err,setErr]=useState(""); const [busy,setBusy]=useState(false);
+  const set=(k,v)=>setC(x=>({...x,[k]:v}));
+  async function upload(file){ if(!file)return; setErr(""); if(!sb&&file.size>5*1024*1024)setErr("That file is over 5 MB — keep documents smaller in Demo mode, or use Synced mode."); setBusy(true); try{ const old=c.file; const f=await uploadDoc(file,projectId); set("file",f); removeDoc(old); }catch(e){ setErr("Upload failed: "+(e.message||e)); } setBusy(false); }
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="editor" onClick={e=>e.stopPropagation()}>
+        <div className="ed-band"><button className="link" onClick={onClose}>‹ Back</button><span className="ed-no">Cost entry</span><button className="link strong" onClick={()=>onSave(c)}>Save</button></div>
+        <div className="ed-scroll">
+          {err&&<div className="err">{err}</div>}
+          <section className="block">
+            <div className="row2"><Field label="Date" type="date" value={c.date} onChange={v=>set("date",v)}/><SelectField label="Category" value={c.category} options={COST_CATS} onChange={v=>set("category",v)}/></div>
+            <Field label="Supplier" value={c.supplier} onChange={v=>set("supplier",v)}/>
+            <Field label="Description" value={c.desc} onChange={v=>set("desc",v)}/>
+            <Field label="Amount £" type="number" value={c.amount} onChange={v=>set("amount",v)}/>
+          </section>
+          <section className="block">
+            <div className="sec-bar"><h3>Invoice</h3></div>
+            <FileField label="Invoice document" file={c.file} busy={busy} onPick={upload} onClear={()=>{removeDoc(c.file);set("file",null);}}/>
+          </section>
+          <button className="btn danger wide" onClick={()=>{if(confirm("Delete this cost?"))onDelete(c.id);}}>Delete cost</button>
+        </div>
+        <div className="docket">
+          <div className="docket-total"><span>Amount</span><span className="num big">{gbp(c.amount)}</span></div>
+          <button className="btn primary wide" onClick={()=>onSave(c)}>Save cost</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Rates(){
+  return (<>
+    <div className="page-head"><div><h1>Rate library</h1><div className="sub">Daywork rates — mirror the master schedule</div></div></div>
+    <h3 className="sec-head">Labour <span className="muted small">/ day</span></h3>
+    <div className="tbl">{LABOUR.map(r=>(<div className="trow" key={r.item}><span>{r.item}</span><span className="num">{gbp(r.rate)}</span></div>))}</div>
+    <h3 className="sec-head">Plant <span className="muted small">/ week</span></h3>
+    <div className="tbl">{PLANT.map(r=>(<div className="trow" key={r.item}><span>{r.item}</span><span className="num">{gbp(r.rate)}</span></div>))}</div>
+    <p className="muted small" style={{marginTop:14}}>Fuel is auto-priced per machine per day. Measured items price from each site's own BOQ.</p>
+  </>);
+}
+
+function ProjectModal({project,onClose,onSave}){
+  const [p,setP]=useState(project); const set=(k,v)=>setP(x=>({...x,[k]:v}));
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="editor" style={{maxWidth:440}} onClick={e=>e.stopPropagation()}>
+        <div className="ed-band"><button className="link" onClick={onClose}>Cancel</button><span className="ed-no">Site</span><button className="link strong" onClick={()=>onSave(p)}>Save</button></div>
+        <div className="ed-scroll">
+          <label className="field"><span className="flabel">Site / project name</span><input className="inp" value={p.name} onChange={e=>set("name",e.target.value)}/></label>
+          <label className="field"><span className="flabel">Main client</span><input className="inp" value={p.client} onChange={e=>set("client",e.target.value)}/></label>
+          <label className="field"><span className="flabel">Location</span><input className="inp" value={p.location} onChange={e=>set("location",e.target.value)}/></label>
+          <label className="field"><span className="flabel">Project ref</span><input className="inp" value={p.ref} onChange={e=>set("ref",e.target.value)}/></label>
+          <button className="btn primary wide" onClick={()=>onSave(p)}>Save site</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Editor({ticket,boq,projectName,onClose,onSave,onDelete,onPrint}){
+  const [t,setT]=useState(ticket); const x=totals(t);
+  const set=(k,v)=>setT(p=>({...p,[k]:v}));
+  const setLine=(sec,i,patch)=>setT(p=>({...p,[sec]:p[sec].map((l,j)=>j===i?{...l,...patch}:l)}));
+  const addLine=(sec,line)=>setT(p=>({...p,[sec]:[...p[sec],line]}));
+  const delLine=(sec,i)=>setT(p=>({...p,[sec]:p[sec].filter((_,j)=>j!==i)}));
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="editor wide" onClick={e=>e.stopPropagation()}>
+        <div className="ed-band"><button className="link" onClick={onClose}>‹ Back</button><span className="ed-no">{t.sheetNo}{projectName?" · "+projectName:""}</span><button className="link strong" onClick={()=>onSave(t)}>Save</button></div>
+        <div className="ed-scroll">
+          <section className="block">
+            <Field label="Variation title / works package" value={t.project} onChange={v=>set("project",v)}/>
+            <div className="row2"><Field label="Date" type="date" value={t.date} onChange={v=>set("date",v)}/><SelectField label="Status" value={t.status} options={STATUSES} onChange={v=>set("status",v)}/></div>
+            <div className="row2"><Field label="Client" value={t.client} onChange={v=>set("client",v)}/><Field label="VO / Instr. Ref" value={t.voRef} onChange={v=>set("voRef",v)}/></div>
+            <Field label="Location / Plot" value={t.location} onChange={v=>set("location",v)}/>
+            <Field label="Description of change" value={t.description} onChange={v=>set("description",v)} textarea/>
+          </section>
+
+          <MeasuredSection boq={boq} lines={t.boqLines} subtotal={x.measured}
+            onAdd={(line)=>addLine("boqLines",line)} onSet={(i,patch)=>setLine("boqLines",i,patch)} onDel={(i)=>delLine("boqLines",i)}/>
+
+          <div className="sec-head" style={{margin:"4px 0 10px"}}>Daywork basis</div>
+          <LineSection title="Labour" unitLabel="days" subtotal={x.labour} lines={t.labour} options={LABOUR}
+            onPick={(i,it)=>setLine("labour",i,{item:it.item,rate:it.rate,unit:"day"})} onQty={(i,q)=>setLine("labour",i,{qty:q})} onDel={(i)=>delLine("labour",i)} onAdd={()=>addLine("labour",{item:"",unit:"day",rate:0,qty:1})}/>
+          <LineSection title="Plant" unitLabel="weeks" subtotal={x.plant} lines={t.plant} options={PLANT}
+            onPick={(i,it)=>setLine("plant",i,{item:it.item,rate:it.rate,unit:"week"})} onQty={(i,q)=>setLine("plant",i,{qty:q})} onDel={(i)=>delLine("plant",i)} onAdd={()=>addLine("plant",{item:"",unit:"week",rate:0,qty:1})}/>
+          <section className="block">
+            <div className="sec-bar"><h3>Materials</h3><span className="sub-amt">{gbp(x.materials)}</span></div>
+            {t.materials.map((l,i)=>(<div className="mat-line" key={i}>
+              <input className="inp grow" placeholder="Description" value={l.item} onChange={e=>setLine("materials",i,{item:e.target.value})}/>
+              <div className="row3"><input className="inp" placeholder="Unit" value={l.unit} onChange={e=>setLine("materials",i,{unit:e.target.value})}/><input className="inp num-in" type="number" inputMode="decimal" placeholder="Rate £" value={l.rate||""} onChange={e=>setLine("materials",i,{rate:e.target.value})}/><input className="inp num-in" type="number" inputMode="decimal" placeholder="Qty" value={l.qty||""} onChange={e=>setLine("materials",i,{qty:e.target.value})}/></div>
+              <div className="line-foot"><span className="line-amt">{gbp((Number(l.rate)||0)*(Number(l.qty)||0))}</span><button className="del" onClick={()=>delLine("materials",i)}>Remove</button></div>
+            </div>))}
+            <button className="btn add" onClick={()=>addLine("materials",{item:"",unit:"",rate:0,qty:1})}>+ Add material</button>
+          </section>
+          <section className="block">
+            <div className="sec-bar"><h3>Fuel <span className="muted small">auto-priced</span></h3><span className="sub-amt">{gbp(x.fuel)}</span></div>
+            {t.fuel.map((l,i)=>(<div className="line" key={i}>
+              <select className="inp grow" value={l.item} onChange={e=>{const m=e.target.value;setLine("fuel",i,{item:m,rate:FUEL[m]??0});}}><option value="">Select machine…</option>{FUEL_KEYS.map(k=><option key={k} value={k}>{k}</option>)}</select>
+              <div className="line-foot"><span className="ratechip">{gbp(l.rate)}/day</span><input className="inp num-in" type="number" inputMode="decimal" placeholder="Days" value={l.qty||""} onChange={e=>setLine("fuel",i,{qty:e.target.value})}/><span className="line-amt">{gbp((Number(l.rate)||0)*(Number(l.qty)||0))}</span><button className="del" onClick={()=>delLine("fuel",i)}>×</button></div>
+            </div>))}
+            <button className="btn add" onClick={()=>addLine("fuel",{item:"",rate:0,qty:1})}>+ Add fuel</button>
+          </section>
+
+          <section className="block">
+            <div className="sec-bar"><h3>Sign-off</h3></div>
+            <Field label="Prepared by" value={t.preparedBy} onChange={v=>set("preparedBy",v)}/>
+            <SignaturePad label="Prepared by — signature" value={t.preparedSig} onChange={v=>set("preparedSig",v)}/>
+            <Field label="Agreed by (client)" value={t.agreedBy} onChange={v=>set("agreedBy",v)}/>
+            <SignaturePad label="Agreed by (client) — signature" value={t.agreedSig} onChange={v=>set("agreedSig",v)}/>
+          </section>
+          <button className="btn dark wide" style={{marginBottom:10}} onClick={()=>onPrint(t)}>Print / Save as PDF</button>
+          <button className="btn danger wide" onClick={()=>{if(confirm("Delete this variation?"))onDelete(t.id);}}>Delete variation</button>
+        </div>
+        <div className="docket">
+          <div className="docket-rows"><span>Measured</span><span className="num">{gbp(x.measured)}</span><span>Daywork net</span><span className="num">{gbp(x.net)}</span><span>O&amp;P</span><span className="num">{gbp(x.oandp)}</span></div>
+          <div className="docket-total"><span>Variation total</span><span className="num big">{gbp(x.total)}</span></div>
+          <button className="btn primary wide" onClick={()=>onSave(t)}>Save variation</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function MeasuredSection({boq,lines,subtotal,onAdd,onSet,onDel}){
+  const [q,setQ]=useState("");
+  const matches=useMemo(()=>{const s=q.trim().toLowerCase();if(!s)return [];return boq.filter(it=>(it.ref+" "+it.desc).toLowerCase().includes(s)).slice(0,20);},[q,boq]);
+  return (
+    <section className="block">
+      <div className="sec-bar"><h3>Measured (BOQ)</h3><span className="sub-amt">{gbp(subtotal)}</span></div>
+      {boq.length>0 ? (
+        <div className="boq-search">
+          <input className="inp" placeholder="Search this site's BOQ to add an item…" value={q} onChange={e=>setQ(e.target.value)}/>
+          {matches.length>0 && (
+            <div className="boq-results">{matches.map((it,i)=>(
+              <div className="boq-res" key={i} onClick={()=>{onAdd({ref:it.ref,desc:it.desc,unit:it.unit,rate:it.rate,qty:1});setQ("");}}>
+                <span className="rrate">{gbp(it.rate)}{it.unit?" / "+it.unit:""}</span><span className="rref">{it.ref}</span>{it.desc}
+              </div>))}</div>
+          )}
+        </div>
+      ):<p className="muted small">No BOQ loaded for this site yet — import it on the BOQ tab to price measured items, or add a manual line below.</p>}
+      {lines.map((l,i)=>(
+        <div className="line" key={i}>
+          <input className="inp grow" placeholder="Description" value={l.desc} onChange={e=>onSet(i,{desc:e.target.value})}/>
+          <div className="line-foot">
+            <span className="ratechip">{l.ref||"manual"}</span>
+            <input className="inp" style={{width:64}} placeholder="Unit" value={l.unit||""} onChange={e=>onSet(i,{unit:e.target.value})}/>
+            <input className="inp num-in" style={{width:88}} type="number" inputMode="decimal" placeholder="Rate £" value={l.rate??""} onChange={e=>onSet(i,{rate:e.target.value})}/>
+            <input className="inp num-in" style={{width:72}} type="number" inputMode="decimal" placeholder="Qty" value={l.qty??""} onChange={e=>onSet(i,{qty:e.target.value})}/>
+          </div>
+          <div className="line-foot"><span className="muted small">Use a negative qty to omit</span><span className="line-amt">{gbp((Number(l.rate)||0)*(Number(l.qty)||0))}</span><button className="del" onClick={()=>onDel(i)}>Remove</button></div>
+        </div>
+      ))}
+      <button className="btn add" onClick={()=>onAdd({ref:"",desc:"",unit:"",rate:0,qty:1})}>+ Add manual measured line</button>
+    </section>
+  );
+}
+
+function LineSection({title,unitLabel,subtotal,lines,options,onPick,onQty,onDel,onAdd}){
+  return (
+    <section className="block">
+      <div className="sec-bar"><h3>{title}</h3><span className="sub-amt">{gbp(subtotal)}</span></div>
+      {lines.map((l,i)=>(<div className="line" key={i}>
+        <select className="inp grow" value={l.item} onChange={e=>{const opt=options.find(o=>o.item===e.target.value);if(opt)onPick(i,opt);}}><option value="">Select…</option>{options.map(o=><option key={o.item} value={o.item}>{o.item}</option>)}</select>
+        <div className="line-foot"><span className="ratechip">{gbp(l.rate)}</span><input className="inp num-in" type="number" inputMode="decimal" placeholder={unitLabel} value={l.qty||""} onChange={e=>onQty(i,e.target.value)}/><span className="line-amt">{gbp((Number(l.rate)||0)*(Number(l.qty)||0))}</span><button className="del" onClick={()=>onDel(i)}>×</button></div>
+      </div>))}
+      <button className="btn add" onClick={onAdd}>+ Add {title.toLowerCase()}</button>
+    </section>
+  );
+}
+function Field({label,value,onChange,type="text",textarea}){return (<label className="field"><span className="flabel">{label}</span>{textarea?<textarea className="inp" rows={2} value={value} onChange={e=>onChange(e.target.value)}/>:<input className="inp" type={type} value={value} onChange={e=>onChange(e.target.value)}/>}</label>);}
+function SelectField({label,value,options,onChange}){return (<label className="field"><span className="flabel">{label}</span><select className="inp" value={value} onChange={e=>onChange(e.target.value)}>{options.map(o=><option key={o} value={o}>{o}</option>)}</select></label>);}
+function SignaturePad({label,value,onChange}){
+  const ref=useRef(null); const drawing=useRef(false);
+  useEffect(()=>{const c=ref.current;if(!c)return;const ctx=c.getContext("2d");ctx.lineWidth=2.2;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#16170F";if(value){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,c.width,c.height);img.src=value;}},[]);
+  const point=(e)=>{const c=ref.current,r=c.getBoundingClientRect();const s=e.touches?e.touches[0]:e;return{x:(s.clientX-r.left)*(c.width/r.width),y:(s.clientY-r.top)*(c.height/r.height)};};
+  const start=(e)=>{e.preventDefault();drawing.current=true;const ctx=ref.current.getContext("2d");const p=point(e);ctx.beginPath();ctx.moveTo(p.x,p.y);};
+  const move=(e)=>{if(!drawing.current)return;e.preventDefault();const ctx=ref.current.getContext("2d");const p=point(e);ctx.lineTo(p.x,p.y);ctx.stroke();};
+  const end=()=>{if(!drawing.current)return;drawing.current=false;onChange(ref.current.toDataURL("image/png"));};
+  const clear=()=>{const c=ref.current;c.getContext("2d").clearRect(0,0,c.width,c.height);onChange("");};
+  return (<div className="sig"><div className="sig-head"><span className="flabel">{label}</span><button className="link-sm" onClick={clear}>Clear</button></div><canvas ref={ref} width={600} height={170} className="sig-pad" onMouseDown={start} onMouseMove={move} onMouseUp={end} onMouseLeave={end} onTouchStart={start} onTouchMove={move} onTouchEnd={end}/></div>);
+}
+
+function PrintTicket({t}){
+  const x=totals(t);
+  const Block=({title,lines,unit,boq})=> (lines&&lines.length)? (
+    <React.Fragment>
+      <tr className="p-sec"><td colSpan={4}>{title}</td></tr>
+      {lines.map((l,i)=>(<tr key={i}><td>{boq?((l.ref?l.ref+"  ":"")+(l.desc||"—")):(l.item||"—")}</td><td className="p-r">{gbp(l.rate)}{unit?" / "+unit:(boq&&l.unit?" / "+l.unit:"")}</td><td className="p-r">{Number(l.qty)||0}</td><td className="p-r">{gbp((Number(l.rate)||0)*(Number(l.qty)||0))}</td></tr>))}
+    </React.Fragment>
+  ):null;
+  return (
+    <div className="p-doc">
+      <div className="p-band"><div><strong>{(COMPANY_NAME||PRODUCT_NAME).toUpperCase()}</strong><br/><span>Variation Account</span></div><div className="p-no">{t.sheetNo}</div></div>
+      <table className="p-head"><tbody>
+        <tr><td>Variation</td><td>{t.project||"—"}</td><td>Date</td><td>{fmtDate(t.date)}</td></tr>
+        <tr><td>Client</td><td>{t.client||"—"}</td><td>VO / Ref</td><td>{t.voRef||"—"}</td></tr>
+        <tr><td>Location</td><td>{t.location||"—"}</td><td>Status</td><td>{t.status}</td></tr>
+        <tr><td>Change</td><td colSpan={3}>{t.description||"—"}</td></tr>
+      </tbody></table>
+      <table className="p-items"><thead><tr><th>Item</th><th className="p-r">Rate</th><th className="p-r">Qty</th><th className="p-r">Amount</th></tr></thead>
+        <tbody><Block title="Measured (BOQ)" lines={t.boqLines} boq/><Block title="Labour" lines={t.labour} unit="day"/><Block title="Plant" lines={t.plant} unit="week"/><Block title="Materials" lines={t.materials} unit=""/><Block title="Fuel" lines={t.fuel} unit="day"/></tbody>
+      </table>
+      <table className="p-tot"><tbody>
+        <tr><td>Measured</td><td className="p-r">{gbp(x.measured)}</td></tr>
+        <tr><td>Daywork net</td><td className="p-r">{gbp(x.net)}</td></tr>
+        <tr><td>Overheads &amp; Profit</td><td className="p-r">{gbp(x.oandp)}</td></tr>
+        <tr className="p-grand"><td>Variation total</td><td className="p-r">{gbp(x.total)}</td></tr>
+      </tbody></table>
+      <div className="p-sign">
+        <div><div className="p-sig-label">Prepared by{COMPANY_NAME?" ("+COMPANY_NAME+")":""}</div>{t.preparedSig?<img src={t.preparedSig} alt=""/>:<div className="p-sig-line"/>}<div className="p-sig-name">{t.preparedBy||""}</div></div>
+        <div><div className="p-sig-label">Agreed by (Client)</div>{t.agreedSig?<img src={t.agreedSig} alt=""/>:<div className="p-sig-line"/>}<div className="p-sig-name">{t.agreedBy||""}</div></div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
+</script>
+</body>
+</html>
