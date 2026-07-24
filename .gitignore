@@ -1,0 +1,22 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local env / secrets (this app has no build step, but keep the door shut)
+.env
+.env.*
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Common build/output dirs (not currently used by this project,
+# but ignored defensively in case tooling is ever added)
+node_modules/
+dist/
+build/
+.netlify/
